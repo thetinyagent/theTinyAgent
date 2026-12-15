@@ -5,7 +5,7 @@
     <p class="lede">The default-deny rule caught it. Head back to safety:</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="{{ site.Home.RelPermalink }}">Home</a>
-      <a class="btn btn-ghost" href="/lab">Tour the lab</a>
+      {{ with site.GetPage "/about" }}<a class="btn btn-ghost" href="{{ .RelPermalink }}">About the lab</a>{{ end }}
     </div>
   </section>
 {{ end }}

@@ -22,8 +22,11 @@
      policy a meta tag can carry lives here. CSP accepts no frame-ancestors via
      meta; HSTS, X-Content-Type-Options and Permissions-Policy are header-only.
      style-src allows 'unsafe-inline' because Chroma emits inline styles for
-     code highlighting; script-src stays 'none' (the theme ships no scripts). */}}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+     code highlighting; script-src stays 'none' (the theme ships no scripts).
+     Every fetch directive is spelled out so a future default-src relaxation
+     cannot silently widen scripts, frames or workers; form-action is 'none'
+     because the site has no forms. */}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}

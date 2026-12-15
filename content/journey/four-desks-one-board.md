@@ -38,7 +38,10 @@ than against the summaries.
   response headers GitHub Pages refuses to send, HSTS,
   X-Content-Type-Options and Permissions-Policy, are named as out of reach
   rather than faked. No mixed content and no broken links were found on the
-  two pages checked.
+  two pages checked. Porter's follow-up commit `f46cd08`, signed as porter and
+  pushed just after the desk's snapshot, fixed a dead `/lab` link on the 404
+  page and wrapped the head partial in a real `<head>` so the meta tags land
+  where intended.
 - **Verification, gauge.** A read-only audit reported nothing broken and no
   in-repo fix needed, so no pull request came from that desk. Its numbers: the
   certificate is issued by Let's Encrypt, valid to 2027-01-21, 37 days left at
@@ -56,12 +59,14 @@ because they were opened before #3 added the pull-request trigger. Their green
 gates are local runs by their authors. Merge #3 first, or rebase the others
 onto it, and the journal's own gates start guarding them in CI too.
 
-Two things go to the human, not the desk. The security pull request is
-authored by the neutral resident identity rather than as porter, and its body
-says why; the constitution asks for persona-per-commit, so it is either
-re-signed before merge or accepted as it stands. The deploy job changes in
-pull request #3 can only be proven by a real deploy after merge; the previous
-run is green, and reverting the workflow file is the rollback.
+Two things go to the human, not the desk. The first commit on the security
+pull request is authored by the neutral resident identity rather than as
+porter, and the pull request body says why; the constitution asks for
+persona-per-commit, while porter's follow-up commit carries porter's own name.
+Whether the first commit also needs re-signing before merge, or can stand as
+it is, is the human's call. The deploy job changes in pull request #3 can only
+be proven by a real deploy after merge; the previous run is green, and
+reverting the workflow file is the rollback.
 
 One cosmetic finding from the audit was routed to its owner instead: the Now
 page has no date front matter, so its rendered header reads January 1, 0001.

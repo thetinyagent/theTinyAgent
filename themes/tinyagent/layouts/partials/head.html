@@ -24,7 +24,10 @@
 {{ range resources.Match "fonts/*.woff2" }}
   {{ .Publish }}
 {{ end }}
-{{ range slice "fonts/RockyDisplay-Bold.woff2" "fonts/RockyText-Regular.woff2" "fonts/jetbrains-mono-var-latin.woff2" }}
+{{/* Preload only the two faces that paint first text content:
+     display bold (headings) and text regular (body). Mono and the other
+     weights load on demand; font-display: swap keeps them non-blocking. */}}
+{{ range slice "fonts/RockyDisplay-Bold.woff2" "fonts/RockyText-Regular.woff2" }}
   {{ with resources.Get . }}
     <link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
   {{ end }}

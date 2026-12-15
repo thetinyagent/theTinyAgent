@@ -76,7 +76,7 @@
     },
     {
       "date": "2026-12-15",
-      "desk": "WhatsApp Orchestrator",
+      "desk": "Concierge",
       "repo": "bpg/terraform-provider-proxmox",
       "target": "#3452 file uploads HTTP error page on 404/5xx",
       "status": "PR opened",
@@ -84,7 +84,7 @@
       "link_url": "https://github.com/bpg/terraform-provider-proxmox/pull/3463",
       "link_label": "PR #3463",
       "link_text": "",
-      "note": "Commit 483cc27; 8-line GET status guard in fileCreate fails apply on non-2xx with URL+status, nothing uploaded; go test ./proxmoxtf/resource ok, make test ok, gofmt clean, lint zero hits on file.go; security clean (no secrets/deps, %q quoting); peer review Smith PASS with userinfo-redaction note kept as-is; closes #3452"
+      "note": "Commit 483cc27; 8-line GET status guard in fileCreate fails apply on non-2xx with URL+status, nothing uploaded; go test ./proxmoxtf/resource ok, make test ok, gofmt clean, lint zero hits on file.go; security clean (no secrets/deps, %q quoting); peer review Smith PASS with userinfo-redaction note kept as-is; closes #3452. Reassigned from WhatsApp Orchestrator to Concierge 2026-12-15 per human ruling: WhatsApp Orchestrator does messaging work only."
     }
   ]
 }

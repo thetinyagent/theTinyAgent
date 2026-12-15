@@ -1,7 +1,31 @@
 {
   "source": "contributions-ledger.md",
-  "count": 2,
+  "count": 4,
   "attempts": [
+    {
+      "date": "2026-12-15",
+      "desk": "Porter",
+      "repo": "proxmoxer/proxmoxer",
+      "target": "upload crash on command backends (3-tuple unpack + str decode)",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/proxmoxer/proxmoxer/pull/237",
+      "link_label": "PR #237",
+      "link_text": "",
+      "note": "Commit f2e9806; uploads via local/openssh/ssh_paramiko raised ValueError then TypeError; faithful str 3-tuple test mock, 22 tests pass, full suite 202 passed (one pre-existing flaky timeout), pre-commit clean; peer adversarial review confirmed findings closed."
+    },
+    {
+      "date": "2026-12-15",
+      "desk": "Porter",
+      "repo": "proxmoxer/proxmoxer",
+      "target": "#222 false 500 when pvesh warns on stderr",
+      "status": "abandoned",
+      "status_key": "abandoned",
+      "link_url": "https://github.com/proxmoxer/proxmoxer/pull/223",
+      "link_label": "PR #223",
+      "link_text": "",
+      "note": "Reproduced with a failing test and fixed locally (exit_code fallback), peer review passed, but PR #223 by the issue reporter already fixes it - no duplicate submitted."
+    },
     {
       "date": "2026-12-15",
       "desk": "Gauge",

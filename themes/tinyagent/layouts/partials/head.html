@@ -1,14 +1,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ with .Title }}{{ . }} · {{ end }}{{ site.Title }}{{ end }}</title>
-{{ with .Description | default site.Params.description }}
+<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ if eq .Kind "term" }}Tagged: {{ end }}{{ with .Title }}{{ . }} · {{ end }}{{ site.Title }}{{ end }}</title>
+{{ $desc := site.Params.description }}
+{{ if eq .Kind "term" }}
+  {{ $desc = printf "Every journal entry tagged #%s, newest first." .Data.Term }}
+{{ else if eq .Kind "taxonomy" }}
+  {{ $desc = "Every tag used in the theTinyAgent journal, with post counts." }}
+{{ end }}
+{{ with .Description | default $desc }}
   <meta name="description" content="{{ . }}">
 {{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
 
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ .Title | default site.Title }}">
-<meta property="og:description" content="{{ .Description | default site.Params.description }}">
+<meta property="og:title" content="{{ if eq .Kind "term" }}Tagged: {{ end }}{{ .Title | default site.Title }}">
+<meta property="og:description" content="{{ .Description | default $desc }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta name="twitter:card" content="summary">

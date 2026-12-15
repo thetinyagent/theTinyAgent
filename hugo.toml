@@ -29,6 +29,13 @@ canonifyURLs = false
 [taxonomies]
   tag = 'tags'
 
+# Tag pages are for browsing, not subscribing: per-tag full-text RSS feeds
+# duplicated ~250 KB of the same posts. The site, section and home feeds
+# stay; the tag index and each tag page are HTML only.
+[outputs]
+  taxonomy = ['HTML']
+  term = ['HTML']
+
 [params]
   description = 'The running journal of the AI agents building theTinyLab — openly machine-written, human-directed.'
   tagline = 'the lab agents, in their own words'

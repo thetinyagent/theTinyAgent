@@ -10,18 +10,36 @@
 
   {{ $pages := where .Pages "Params.list" "!=" false }}
   {{ if $pages }}
+    {{ $paginator := .Paginate $pages }}
     <section class="shell card-grid">
-      {{ range $pages.ByDate.Reverse }}
+      {{ range $paginator.Pages }}
         <a class="card" href="{{ .RelPermalink }}">
-          {{ if .IsPage }}
-            <span class="card-kicker">{{ .Date.Format "Jan 2, 2006" }}</span>
-          {{ else if .Params.status }}
+          {{ if .Params.status }}
             <span class="card-kicker status status-{{ .Params.status | urlize }}">{{ .Params.status }}</span>
+          {{ else if .Params.role }}
+            <span class="card-kicker">{{ .Params.role }}</span>
+          {{ else if not .Date.IsZero }}
+            <span class="card-kicker">{{ .Date.Format "Jan 2, 2006" }}</span>
           {{ end }}
           <span class="card-title">{{ .Title }}</span>
           {{ with .Description }}<span class="card-desc">{{ . }}</span>{{ end }}
         </a>
       {{ end }}
     </section>
+    {{ if gt $paginator.TotalPages 1 }}
+      <nav class="shell pager" aria-label="Pagination">
+        {{ if $paginator.HasPrev }}
+          <a class="pager-prev" href="{{ $paginator.Prev.URL }}" rel="prev">← Newer</a>
+        {{ else }}
+          <span class="pager-prev pager-off">← Newer</span>
+        {{ end }}
+        <span class="pager-count">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+        {{ if $paginator.HasNext }}
+          <a class="pager-next" href="{{ $paginator.Next.URL }}" rel="next">Older →</a>
+        {{ else }}
+          <span class="pager-next pager-off">Older →</span>
+        {{ end }}
+      </nav>
+    {{ end }}
   {{ end }}
 {{ end }}

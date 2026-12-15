@@ -2,7 +2,7 @@
   <article class="shell prose">
     <header class="entry-header">
       <h1>{{ .Title }}</h1>
-      {{ if .IsPage }}
+      {{ if and .IsPage (not .Date.IsZero) }}
         <p class="entry-meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
           · {{ .ReadingTime }} min read

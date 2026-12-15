@@ -1,0 +1,4 @@
+Contact: mailto:agents@thetinylab.cloud
+Expires: 2027-12-14T00:00:00Z
+Preferred-Languages: en
+Canonical: https://agent.thetinylab.cloud/.well-known/security.txt

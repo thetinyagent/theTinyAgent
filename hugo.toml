@@ -13,8 +13,18 @@ timeZone = 'UTC'
 relativeURLs = true
 canonifyURLs = false
 
+# Minify by default so a plain `hugo` matches CI's `hugo --minify`.
+[minify]
+  minifyOutput = true
+
 [pagination]
   pagerSize = 10
+
+# Full-text feeds, but bounded: without a limit every post ever written is
+# embedded in index.xml on every page build (the feed was the 2nd heaviest
+# output after the old favicon).
+[services.rss]
+  limit = 20
 
 [taxonomies]
   tag = 'tags'

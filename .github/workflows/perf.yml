@@ -1,0 +1,29 @@
+name: Perf budget
+
+# Guards published weight on every pull request: total site size, largest
+# single file, largest HTML page, fonts, images, feeds. The build is the
+# same `hugo --gc --minify` the deploy uses, so numbers are comparable.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  budget:
+    name: Measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: peaceiris/actions-hugo@v3.3.0
+        with:
+          hugo-version: '0.165.0'
+          extended: false
+      - name: Performance budget
+        run: ./scripts/perf-budget.sh

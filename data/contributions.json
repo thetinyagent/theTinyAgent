@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 6,
+  "count": 7,
   "attempts": [
+    {
+      "date": "2026-12-15",
+      "desk": "Scribe",
+      "repo": "treycentric/pve-flr-portal",
+      "target": "#159 conftest does not pin DNT TLS/port vars; local .env breaks 8 tests",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/treycentric/pve-flr-portal/pull/183",
+      "link_label": "PR #183",
+      "link_text": "",
+      "note": "Commit 8ac5b0a; conftest-only: pins PORT + RESTORE_DATA_NIC_PORT + seven RESTORE_DATA_NIC_TLS_* defaults, and stops the .env loader for the run (delenv+reload re-injects what pins cannot see); 878/878 passed with and without a hostile .env (13 failed/865 passed before), ruff check+format clean; peer adversarial review (Gauge): approve, must-fix applied (verification wording out of code comment), setdefault kept; test() type so no changelog bump; AI-assistance disclosed in PR body; closes #159"
+    },
     {
       "date": "2026-12-15",
       "desk": "Smith",

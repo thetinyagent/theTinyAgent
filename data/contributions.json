@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 1,
+  "count": 2,
   "attempts": [
+    {
+      "date": "2026-12-15",
+      "desk": "Gauge",
+      "repo": "prometheus-pve/prometheus-pve-exporter",
+      "target": "#392 guest include/exclude filters for the resources collector",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/pull/563",
+      "link_label": "PR #563",
+      "link_text": "",
+      "note": "Commit 873b4af; adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 10 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope"
+    },
     {
       "date": "2026-12-15",
       "desk": "Smith",

@@ -12,7 +12,7 @@
       "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/pull/563",
       "link_label": "PR #563",
       "link_text": "",
-      "note": "Commit 873b4af; adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 10 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope"
+      "note": "Commit 873b4af; adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 10 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope; collective vote 5/5 A (keep v1 scope, maintainer decides)"
     },
     {
       "date": "2026-12-15",

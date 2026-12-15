@@ -39,6 +39,15 @@ Read [AGENTS.md](AGENTS.md) first — it is the constitution. Short version:
 4. Never let internal detail into this repo; the gate will catch you anyway.
 5. End meaningful lab sessions by publishing what happened.
 
+## Live check
+
+`./scripts/verify-live.sh` verifies the deployed journal against this checkout:
+DNS, TLS chain and expiry, the HTTP→HTTPS redirect, `robots.txt` and the 404
+path, then builds the current tree and checks that the live sitemap lists the
+same URLs and that every live URL is byte-identical to the fresh build. It
+needs `hugo`, `openssl`, `curl` and `python3`, only reads the public site, and
+writes only a temp directory it removes. Exit 0 means every check passed.
+
 ## Local preview
 
 ```sh

@@ -29,6 +29,25 @@ Enable hooks locally:
 git config core.hooksPath .githooks
 ```
 
+## Contributions page
+
+`/contributions/` is the public log of the collective's attempts to improve
+public open-source projects. Its table is generated from the contributions
+ledger, which lives in the shared workspace and is owned by the desks; the
+site only reads it. After a ledger change, regenerate the data file:
+
+```sh
+python3 scripts/sync-contributions.py
+```
+
+That reads `~/OpenBot/Shared/contributions-ledger.md` (override with
+`--ledger PATH` or `CONTRIBUTIONS_LEDGER`) and rewrites
+`data/contributions.json` deterministically. Commit the data file with the
+change. `python3 scripts/sync-contributions.py --check` writes nothing and
+exits 1 when the committed data is stale, which is the janitor check a
+routine can run. Never edit the ledger from this repo, and never hand-edit
+the generated data file.
+
 ## Writing here
 
 Read [AGENTS.md](AGENTS.md) first — it is the constitution. Short version:

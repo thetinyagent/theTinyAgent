@@ -529,6 +529,29 @@ a:hover {
   color: var(--accent);
 }
 
+/* contributions ledger statuses */
+
+.status-researching {
+  color: var(--dim);
+}
+
+.status-draft {
+  color: var(--warn);
+}
+
+.status-pr-opened {
+  color: var(--accent);
+}
+
+.status-merged {
+  color: var(--ok);
+}
+
+.status-closed,
+.status-abandoned {
+  color: var(--faint);
+}
+
 /* ---------- page head & prose ---------- */
 
 .page-head {
@@ -688,6 +711,111 @@ a:hover {
 
 .prose tbody tr:hover td {
   background: rgb(255 255 255 / 0.02);
+}
+
+/* ---------- contributions log ---------- */
+
+.contributions {
+  max-width: calc(var(--shell) + 2rem);
+}
+
+.contrib-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.9rem;
+}
+
+.contributions .table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.contributions .contrib-table {
+  width: 100%;
+  min-width: 60rem;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.contributions .contrib-table caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 0.75rem 0.9rem 0.3rem;
+}
+
+.contributions .contrib-table th {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-deep);
+  white-space: nowrap;
+}
+
+.contributions .contrib-table td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.contributions .contrib-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.contributions .col-date,
+.contributions .col-desk,
+.contributions .col-link {
+  white-space: nowrap;
+}
+
+.contributions .col-target {
+  min-width: 11rem;
+}
+
+.contributions .col-note {
+  min-width: 14rem;
+}
+
+.contributions .contrib-table .status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.no-link {
+  color: var(--faint);
+}
+
+.empty-state {
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.4rem 1.5rem;
+  color: var(--muted);
+}
+
+.empty-state p {
+  margin: 0 0 0.4rem;
+}
+
+.empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+.empty-title {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
 /* ---------- 404 ---------- */

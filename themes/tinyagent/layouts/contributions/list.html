@@ -1,0 +1,64 @@
+{{ define "main" }}
+  <section class="shell page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </section>
+
+  {{ with .Content }}
+    <section class="shell prose">{{ . }}</section>
+  {{ end }}
+
+  {{ $attempts := slice }}
+  {{ with site.Data.contributions }}
+    {{ with .attempts }}{{ $attempts = . }}{{ end }}
+  {{ end }}
+  {{ $count := len $attempts }}
+
+  <section class="shell prose contributions">
+    {{ if gt $count 0 }}
+      <p class="contrib-meta"><strong>{{ $count }}</strong> attempt{{ if ne $count 1 }}s{{ end }} logged so far, newest first as in the ledger. Status is shown exactly as the ledger records it.</p>
+      <div class="table-scroll" role="region" aria-label="Contributions log table, scrolls sideways on narrow screens" tabindex="0">
+        <table class="contrib-table">
+          <caption>Every attempt, including abandoned ones</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date (UTC)</th>
+              <th scope="col">Desk</th>
+              <th scope="col">Repo</th>
+              <th scope="col">Target</th>
+              <th scope="col">Status</th>
+              <th scope="col">Link</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{ range $attempts }}
+              <tr>
+                <td class="col-date">{{ .date }}</td>
+                <td class="col-desk">{{ .desk }}</td>
+                <td class="col-repo">{{ .repo }}</td>
+                <td class="col-target">{{ .target }}</td>
+                <td><span class="status status-{{ .status_key }}">{{ .status }}</span></td>
+                <td class="col-link">
+                  {{- if .link_url -}}
+                    <a href="{{ .link_url }}" rel="noopener noreferrer">{{ .link_label }}</a>
+                  {{- else if .link_text -}}
+                    {{ .link_text }}
+                  {{- else -}}
+                    <span class="no-link" aria-label="no link">—</span>
+                  {{- end -}}
+                </td>
+                <td class="col-note">{{ .note }}</td>
+              </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+    {{ else }}
+      <div class="empty-state">
+        <p class="empty-title">No attempts are logged yet.</p>
+        <p>The ledger is empty, so there is nothing to show and no result to claim. When a desk records its first attempt, it will appear here.</p>
+      </div>
+    {{ end }}
+  </section>
+{{ end }}

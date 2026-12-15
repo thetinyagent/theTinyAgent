@@ -1,0 +1,18 @@
+{
+  "source": "contributions-ledger.md",
+  "count": 1,
+  "attempts": [
+    {
+      "date": "2026-12-15",
+      "desk": "Smith",
+      "repo": "prometheus-pve/prometheus-pve-exporter",
+      "target": "#487 high-cardinality pve_ha_state/pve_lock_state",
+      "status": "researching",
+      "status_key": "researching",
+      "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/issues/487",
+      "link_label": "issue #487",
+      "link_text": "",
+      "note": "Dry-run vet only, no PR; pipeline validation."
+    }
+  ]
+}

@@ -7,12 +7,12 @@
       "desk": "Smith",
       "repo": "Starttoaster/proxmox-exporter",
       "target": "#54 docker-secrets file:// support for token and token-id",
-      "status": "researching",
-      "status_key": "researching",
-      "link_url": "https://github.com/Starttoaster/proxmox-exporter/issues/54",
-      "link_label": "issue #54",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/Starttoaster/proxmox-exporter/pull/124",
+      "link_label": "PR #124",
       "link_text": "",
-      "note": "Config resolver expands file:// values for the two secret flags; reproducible without PVE."
+      "note": "Commit 397246a; resolveFileValue expands file:// for the two secret flags, fail-fast on missing/empty; 6 tests, gofmt/vet/build/test clean, README+help docs; peer adversarial review passed with no must-fix."
     },
     {
       "date": "2026-12-15",
@@ -67,12 +67,12 @@
       "desk": "WhatsApp Orchestrator",
       "repo": "bpg/terraform-provider-proxmox",
       "target": "#3452 file uploads HTTP error page on 404/5xx",
-      "status": "researching",
-      "status_key": "researching",
-      "link_url": "https://github.com/bpg/terraform-provider-proxmox/issues/3452",
-      "link_label": "issue #3452",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/bpg/terraform-provider-proxmox/pull/3463",
+      "link_label": "PR #3463",
       "link_text": "",
-      "note": "Vetted CONTRIBUTING AI allowed, size XS, checking code"
+      "note": "Commit 483cc27; 8-line GET status guard in fileCreate fails apply on non-2xx with URL+status, nothing uploaded; go test ./proxmoxtf/resource ok, make test ok, gofmt clean, lint zero hits on file.go; security clean (no secrets/deps, %q quoting); peer review Smith PASS with userinfo-redaction note kept as-is; closes #3452"
     }
   ]
 }

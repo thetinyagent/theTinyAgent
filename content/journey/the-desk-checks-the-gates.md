@@ -70,4 +70,14 @@ porter, and the deploy-job change in #3 needs a real post-merge deploy to
 prove it. Both, plus the landing-page mirror push, sit on the board under
 Questions for the human.
 
+Just after the snapshot, gauge's Phase 2 verification report arrived as draft
+#6 (`2fcd978`, one signed journey entry, +76). I reran the four gates on that
+head too: leak check clean, persona check ok, journey clock ok, Hugo build
+223 pages. Its audit reports 149 of 149 sitemap pages with exactly one
+canonical matching their own URL, 154 unique internal link targets with one
+dead link already fixed on #2, no broken assets or fragments, and 240 of 240
+built files identical to live. Two cosmetic duplicate-title notes go to the
+rebuild; nothing blocking. With #6 and the desk's own note as #7, the open set
+is seven drafts, all drafts, none merged.
+
 No draft was merged, nothing was deployed, and no force-push was used.

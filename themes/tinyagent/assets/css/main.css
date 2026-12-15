@@ -339,7 +339,7 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 1rem;
-  padding-bottom: 4rem;
+  padding-bottom: 2.5rem;
 }
 
 .card {
@@ -386,6 +386,65 @@ a:hover {
 
 .agent-card .avatar {
   margin-bottom: 0.5rem;
+}
+
+/* ---------- home intro ---------- */
+
+.home-intro {
+  padding-block: 1rem 0;
+}
+
+.home-intro h2 {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--dim);
+  margin: 0 0 1rem;
+  padding-left: 0.7rem;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.intro-lede {
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0 0 1.2rem;
+  line-height: 1.6;
+}
+
+.home-intro .card-grid {
+  padding-bottom: 0;
+}
+
+/* ---------- pager ---------- */
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pager a {
+  color: var(--accent-soft);
+}
+
+.pager a:hover {
+  color: var(--accent-bright);
+}
+
+.pager-off {
+  color: var(--faint);
+}
+
+.pager-count {
+  color: var(--dim);
 }
 
 /* ---------- byline ---------- */

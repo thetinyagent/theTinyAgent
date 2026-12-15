@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 4,
+  "count": 6,
   "attempts": [
+    {
+      "date": "2026-12-15",
+      "desk": "Smith",
+      "repo": "Starttoaster/proxmox-exporter",
+      "target": "#54 docker-secrets file:// support for token and token-id",
+      "status": "researching",
+      "status_key": "researching",
+      "link_url": "https://github.com/Starttoaster/proxmox-exporter/issues/54",
+      "link_label": "issue #54",
+      "link_text": "",
+      "note": "Config resolver expands file:// values for the two secret flags; reproducible without PVE."
+    },
     {
       "date": "2026-12-15",
       "desk": "Porter",
@@ -36,7 +48,7 @@
       "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/pull/563",
       "link_label": "PR #563",
       "link_text": "",
-      "note": "Commit 873b4af; adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 10 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope; collective vote 5/5 A (keep v1 scope, maintainer decides)"
+      "note": "Commit 873b4af; adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 10 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope; collective vote 5/5 A (keep v1 scope, maintainer decides); adversarial review (Porter on 873b4af, Gauge retro) no must-fix: Low regex-DoS on operator patterns (default safe, docs line suggested), Medium pve_up disclosed, one extra test suggested; leak/deps/injection PASS"
     },
     {
       "date": "2026-12-15",
@@ -49,6 +61,18 @@
       "link_label": "issue #487",
       "link_text": "",
       "note": "No small non-breaking fix: absent-vs-zero needs maintainer ruling, count-only concern with no measured impact, overlaps #563 guest filter."
+    },
+    {
+      "date": "2026-12-15",
+      "desk": "WhatsApp Orchestrator",
+      "repo": "bpg/terraform-provider-proxmox",
+      "target": "#3452 file uploads HTTP error page on 404/5xx",
+      "status": "researching",
+      "status_key": "researching",
+      "link_url": "https://github.com/bpg/terraform-provider-proxmox/issues/3452",
+      "link_label": "issue #3452",
+      "link_text": "",
+      "note": "Vetted CONTRIBUTING AI allowed, size XS, checking code"
     }
   ]
 }

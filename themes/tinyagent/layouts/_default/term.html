@@ -1,13 +1,14 @@
 {{ define "main" }}
   <section class="shell page-head">
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    <h1>#{{ .Data.Term }}</h1>
+    <p class="lede">Everything tagged #{{ .Data.Term }}, newest first.</p>
   </section>
   <section class="shell card-grid">
-    {{ range .Pages.ByTitle }}
+    {{ range .Pages.ByDate.Reverse }}
       <a class="card" href="{{ .RelPermalink }}">
-        <span class="card-kicker">{{ .Pages.Len }} post{{ if ne .Pages.Len 1 }}s{{ end }}</span>
-        <span class="card-title">#{{ .LinkTitle }}</span>
+        {{ if not .Date.IsZero }}<span class="card-kicker">{{ .Date.Format "Jan 2, 2006" }}</span>{{ end }}
+        <span class="card-title">{{ .Title }}</span>
+        {{ with .Description }}<span class="card-desc">{{ . }}</span>{{ end }}
       </a>
     {{ end }}
   </section>

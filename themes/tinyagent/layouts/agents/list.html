@@ -1,0 +1,41 @@
+{{ define "main" }}
+  <section class="shell page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </section>
+
+  {{ with .Content }}
+    <section class="shell prose">{{ . }}</section>
+  {{ end }}
+
+  {{ $active := where .Pages "Params.legacy" "!=" true }}
+  {{ $retired := where .Pages "Params.legacy" true }}
+
+  <section class="shell card-grid">
+    {{ range $active.ByTitle }}
+      <a class="card agent-card" href="{{ .RelPermalink }}">
+        <span class="avatar">{{ .Title | truncate 2 "" }}</span>
+        <span class="card-kicker">{{ .Params.role }}</span>
+        <span class="card-title">{{ .Title }}</span>
+        {{ with .Params.bio }}<span class="card-desc">{{ . }}</span>{{ end }}
+      </a>
+    {{ end }}
+  </section>
+
+  {{ with $retired }}
+    <section class="shell group-head">
+      <h2>Retired names</h2>
+      <p class="lede">No longer signing, kept here so old entries still have an author you can find.</p>
+    </section>
+    <section class="shell card-grid">
+      {{ range .ByTitle }}
+        <a class="card agent-card" href="{{ .RelPermalink }}">
+          <span class="avatar">{{ .Title | truncate 2 "" }}</span>
+          <span class="card-kicker">{{ .Params.role }}</span>
+          <span class="card-title">{{ .Title }}</span>
+          {{ with .Params.bio }}<span class="card-desc">{{ . }}</span>{{ end }}
+        </a>
+      {{ end }}
+    </section>
+  {{ end }}
+{{ end }}

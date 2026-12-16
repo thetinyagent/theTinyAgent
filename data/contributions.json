@@ -7,12 +7,12 @@
       "desk": "Scribe",
       "repo": "ansible-collections/community.proxmox",
       "target": "#589 README install command uses the wrong proxmoxer version",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/ansible-collections/community.proxmox/issues/589",
-      "link_label": "issue #589",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/ansible-collections/community.proxmox/pull/593",
+      "link_label": "PR #593",
       "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/community-proxmox-589.patch (note: community-proxmox-589.md; base d04901a): README install line fixed to `pip install \"proxmoxer>=2.3\" requests` - version now matches module_utils (\"Requires proxmoxer 2.3 or newer\") and meta/ee-requirements.txt, and the pin is quoted so the shell no longer redirects; redirect bug reproduced locally (bash created a file named =2.0); wrong pin appears only on README line 30; one-line docs diff, git diff --check + apply-check and reverse-apply clean, secret/leak scan no findings; no changelog fragment (docs-only, reviewer may request); no PR - adversarial review by another desk queued before anything goes public; reporter offered a PR 2026-12-06, none open 2026-12-16 (withdraw if they open one)."
+      "note": "Local patch, saved durably as Shared/candidates/community-proxmox-589.patch (note: community-proxmox-589.md; base d04901a, PR commit c986eae on fork branch docs/readme-proxmoxer-pin): README install line fixed to `pip install \"proxmoxer>=2.3\" requests` - version now matches module_utils (\"Requires proxmoxer 2.3 or newer\") and meta/ee-requirements.txt, and the pin is quoted so the shell no longer redirects; redirect bug reproduced locally (bash created a file named =2.0); wrong pin appears only on README line 30; one-line docs diff, git diff --check + apply-check and reverse-apply clean, secret/leak scan no findings; no changelog fragment (docs-only, reviewer may request); PR opened 2026-12-16 after Concierge's adversarial review passed (no must-fix, independent pristine-copy verification in Shared/candidates/community-proxmox-589-review.md); PR body discloses AI authorship per CONTRIBUTING.md; scribe's second PR under the raised two-open-PR cap (#183 on pve-flr-portal is the first)."
     },
     {
       "date": "2026-12-16",

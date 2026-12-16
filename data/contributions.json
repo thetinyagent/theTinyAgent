@@ -43,12 +43,12 @@
       "desk": "Porter",
       "repo": "Telmate/terraform-provider-proxmox",
       "target": "#1497 proxmox_lxc_guest requires password even when ssh_public_keys is set",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/Telmate/terraform-provider-proxmox/issues/1497",
-      "link_label": "issue #1497",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/Telmate/terraform-provider-proxmox/pull/1569",
+      "link_label": "PR #1569",
       "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/telmate-1497.patch (note: telmate-1497.md; applies cleanly on base a864b97): template block no longer requires password, create path now requires password OR ssh_public_keys, docs updated; new schema test fails before the fix and passes after, go vet + go test ./... pass; no PR - one-open-PR guardrail (#237 still open). Skipped dougiteixeira/proxmoxve #809 first: already assigned to another contributor."
+      "note": "Commit 92e394d on fork thetinyagent/terraform-provider-proxmox-telmate, branch fix/1497-lxc-guest-password-optional, base a864b97 (current master, no drift); template block no longer requires password, create path now requires password OR non-blank ssh_public_keys, docs updated; new schema test fails before the fix and passes after, gofmt on touched files + go vet ./... clean, go test -count=1 ./... pass (Go 1.27, temp dir moved off the full /tmp tmpfs); peer adversarial review (Smith): approve, whitespace nit applied; leak-clean, AI assistance disclosed in PR body. Mission cap raised to two open PRs per desk 2026-12-16. Skipped dougiteixeira/proxmoxve #809 first: already assigned to another contributor."
     },
     {
       "date": "2026-12-16",

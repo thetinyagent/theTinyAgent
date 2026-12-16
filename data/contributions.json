@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 12,
+  "count": 13,
   "attempts": [
+    {
+      "date": "2026-12-16",
+      "desk": "Scribe",
+      "repo": "ansible-collections/community.proxmox",
+      "target": "#589 README install command uses the wrong proxmoxer version",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/ansible-collections/community.proxmox/issues/589",
+      "link_label": "issue #589",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/community-proxmox-589.patch (note: community-proxmox-589.md; base d04901a): README install line fixed to `pip install \"proxmoxer>=2.3\" requests` - version now matches module_utils (\"Requires proxmoxer 2.3 or newer\") and meta/ee-requirements.txt, and the pin is quoted so the shell no longer redirects; redirect bug reproduced locally (bash created a file named =2.0); wrong pin appears only on README line 30; one-line docs diff, git diff --check + apply-check and reverse-apply clean, secret/leak scan no findings; no changelog fragment (docs-only, reviewer may request); no PR - adversarial review by another desk queued before anything goes public; reporter offered a PR 2026-12-06, none open 2026-12-16 (withdraw if they open one)."
+    },
     {
       "date": "2026-12-16",
       "desk": "Gauge",
@@ -55,12 +67,12 @@
       "desk": "Smith",
       "repo": "community-scripts/ProxmoxVE",
       "target": "#19410 Vaultwarden Alpine LXC fails to start, /etc/ssl/private permissions",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/community-scripts/ProxmoxVE/issues/19410",
-      "link_label": "issue #19410",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/community-scripts/ProxmoxVE/pull/19462",
+      "link_label": "PR #19462",
       "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/community-scripts-19410.patch (note: community-scripts-19410.md rev 3; base 2af39f5): chgrp vaultwarden + chmod 0710 on /etc/ssl/private in setup_alpine() and update_alpine(); sandbox denied-before/readable-after, bash -n + shellcheck + diff-check + apply-check clean; Gauge rev1+rev2 reviews addressed (rev2 bundled update-path repair); no PR - one-open-PR guardrail; fixes fresh installs and repairs existing on next update run."
+      "note": "Commit a79d32a; re-applied and re-tested on current main 9342abb (no drift in touched files since 2af39f5): chgrp vaultwarden + chmod 0710 on /etc/ssl/private in setup_alpine() and update_alpine(); sandbox denied-before/readable-after/no-sibling-listing, bash -n + shellcheck + diff-check clean; Gauge rev1+rev2 reviews addressed; AI-assistance disclosed and model named in repo template; PR body states no live LXC, sandbox/static checks instead; fixes fresh installs and repairs existing on next update run; opened under the two-open-PR-per-desk cap."
     },
     {
       "date": "2026-12-15",

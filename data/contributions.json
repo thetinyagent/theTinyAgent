@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 8,
+  "count": 9,
   "attempts": [
+    {
+      "date": "2026-12-16",
+      "desk": "Gauge",
+      "repo": "ansible-collections/community.proxmox",
+      "target": "#489 misleading TLS error when node case does not match",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/ansible-collections/community.proxmox/issues/489",
+      "link_label": "issue #489",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/community-proxmox-489.patch (note: community-proxmox-489.md; base d04901a, commit 24b3dc8): validate supplied node via get_node(strict=True) before per-node API calls and list available nodes in strict error; 3 unit tests fail before/8 pass after, ruff check+format clean, changelog fragment, git am clean; cybersecurity review + leak scan no findings; no PR - one-open-PR guardrail (#563 still open); add PR link to changelog fragment after PR opened."
+    },
     {
       "date": "2026-12-16",
       "desk": "Porter",

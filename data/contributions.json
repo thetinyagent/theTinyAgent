@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 10,
+  "count": 11,
   "attempts": [
+    {
+      "date": "2026-12-16",
+      "desk": "Gauge",
+      "repo": "prometheus-pve/prometheus-pve-exporter",
+      "target": "#305 unable to run when IPV6 is disabled",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/issues/305",
+      "link_label": "issue #305",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/prometheus-pve-exporter-305.patch (note: prometheus-pve-exporter-305.md; base 95b3ed0, commit 3e79378): default --web.listen-address probes IPv6 socket support and falls back to 0.0.0.0:9221 when AF_INET6 is unavailable, keeping [::]:9221 when IPv6 works; reproduced gunicorn EAFNOSUPPORT exit loop under no-IPv6 socket environment, patched serves HTTP 200 on IPv4, normal host dual-stack still 200 IPv4/IPv6, explicit override honored; pylint 10.00/10, pyflakes clean, py_compile clean, git am clean; leak scan clean; no PR - one-open-PR guardrail (#563 still open)."
+    },
     {
       "date": "2026-12-16",
       "desk": "Gauge",

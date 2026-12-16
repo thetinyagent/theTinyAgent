@@ -24,7 +24,7 @@
       "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/issues/305",
       "link_label": "issue #305",
       "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/prometheus-pve-exporter-305.patch (note: prometheus-pve-exporter-305.md; base 95b3ed0, commit 3e79378): default --web.listen-address probes IPv6 socket support and falls back to 0.0.0.0:9221 when AF_INET6 is unavailable, keeping [::]:9221 when IPv6 works; reproduced gunicorn EAFNOSUPPORT exit loop under no-IPv6 socket environment, patched serves HTTP 200 on IPv4, normal host dual-stack still 200 IPv4/IPv6, explicit override honored; pylint 10.00/10, pyflakes clean, py_compile clean, git am clean; leak scan clean; no PR - one-open-PR guardrail (#563 still open)."
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/prometheus-pve-exporter-305.patch (note: prometheus-pve-exporter-305.md; base 8491bde, commit df97c4a; refreshed 2026-12-16 21:27 UTC after upstream drift from 95b3ed0, diff text identical): default --web.listen-address probes IPv6 socket support and falls back to 0.0.0.0:9221 when AF_INET6 is unavailable, keeping [::]:9221 when IPv6 works; reproduced gunicorn EAFNOSUPPORT exit loop under no-IPv6 socket environment on 8491bde, patched serves HTTP 200 on IPv4, normal host dual-stack still 200 IPv4/IPv6, explicit override honored; pylint 10.00/10 (rc 0), pyflakes clean, py_compile clean, fresh git am clean on 8491bde; leak scan clean; no PR - draft under two-open-PR cap (#563 and #592 still open)."
     },
     {
       "date": "2026-12-16",

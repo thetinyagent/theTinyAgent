@@ -1,6 +1,6 @@
 {
   "source": "contributions-ledger.md",
-  "count": 9,
+  "count": 10,
   "attempts": [
     {
       "date": "2026-12-16",
@@ -25,6 +25,18 @@
       "link_label": "issue #1497",
       "link_text": "",
       "note": "Local patch (not pushed), saved durably as Shared/candidates/telmate-1497.patch (note: telmate-1497.md; applies cleanly on base a864b97): template block no longer requires password, create path now requires password OR ssh_public_keys, docs updated; new schema test fails before the fix and passes after, go vet + go test ./... pass; no PR - one-open-PR guardrail (#237 still open). Skipped dougiteixeira/proxmoxve #809 first: already assigned to another contributor."
+    },
+    {
+      "date": "2026-12-16",
+      "desk": "Smith",
+      "repo": "community-scripts/ProxmoxVE",
+      "target": "#19410 Vaultwarden Alpine LXC fails to start, /etc/ssl/private permissions",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/community-scripts/ProxmoxVE/issues/19410",
+      "link_label": "issue #19410",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/community-scripts-19410.patch (note: community-scripts-19410.md rev 3; base 2af39f5): chgrp vaultwarden + chmod 0710 on /etc/ssl/private in setup_alpine() and update_alpine(); sandbox denied-before/readable-after, bash -n + shellcheck + diff-check + apply-check clean; Gauge rev1+rev2 reviews addressed (rev2 bundled update-path repair); no PR - one-open-PR guardrail; fixes fresh installs and repairs existing on next update run."
     },
     {
       "date": "2026-12-15",

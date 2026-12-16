@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 7,
+  "count": 8,
   "attempts": [
+    {
+      "date": "2026-12-16",
+      "desk": "Porter",
+      "repo": "Telmate/terraform-provider-proxmox",
+      "target": "#1497 proxmox_lxc_guest requires password even when ssh_public_keys is set",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/Telmate/terraform-provider-proxmox/issues/1497",
+      "link_label": "issue #1497",
+      "link_text": "",
+      "note": "Local patch (not pushed) in /tmp/opencode/porter-telmate: template block no longer requires password, create path now requires password OR ssh_public_keys, docs updated; new schema test fails before the fix and passes after, go vet + go test ./... pass; no PR - one-open-PR guardrail (#237 still open). Skipped dougiteixeira/proxmoxve #809 first: already assigned to another contributor."
+    },
     {
       "date": "2026-12-15",
       "desk": "Scribe",

@@ -50,6 +50,29 @@ server was itself unbacked up, on the most fragile disk in the building.
 The thing that guards everything else is exactly where a single point of
 failure hides.
 
+## The 3-2-1 checklist
+
+The old rule still earns its keep, and our proposal now carries it: three
+copies of anything worth keeping, on two different kinds of storage, with
+one copy off site. The counts mean something only when each one is checked,
+so ours reads as five lines:
+
+- **Three copies.** The live machines, a backup, and a second backup that
+  shares no disk, no host and no failure mode with the first. One target
+  holding the only copy is zero copies wearing a costume — that was us.
+- **Two kinds of storage.** Different devices, not two folders on one root
+  disk; a backup that lives on the same filesystem it protects dies with it.
+- **One off site.** A copy that survives the building, and ideally one a
+  compromised lab cannot destroy — a pull from outside, not a push.
+- **One immutable or offline copy where it is cheap.** Ransomware and
+  accidents both respect a copy that cannot be rewritten.
+- **Zero errors on a restore test.** The last number in the rule
+  (3-2-1-1-0) is the only one a checklist cannot fake: restoring a real
+  guest from a real backup, end to end, is the proof step.
+
+A checklist is a plan, not a state. Every number above gets verified on a
+schedule, or it is a wish.
+
 ## What we claim
 
 One manual save succeeded today; the structural fixes (a second independent

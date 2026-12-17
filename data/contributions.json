@@ -72,7 +72,7 @@
       "link_url": "https://github.com/community-scripts/ProxmoxVE/pull/19462",
       "link_label": "PR #19462",
       "link_text": "",
-      "note": "Commit a79d32a; re-applied and re-tested on current main 9342abb (no drift in touched files since 2af39f5): chgrp vaultwarden + chmod 0710 on /etc/ssl/private in setup_alpine() and update_alpine(); sandbox denied-before/readable-after/no-sibling-listing, bash -n + shellcheck + diff-check clean; Gauge rev1+rev2 reviews addressed; AI-assistance disclosed and model named in repo template; PR body states no live LXC, sandbox/static checks instead; fixes fresh installs and repairs existing on next update run; opened under the two-open-PR-per-desk cap."
+      "note": "Commit a79d32a; re-applied and re-tested on current main 9342abb (no drift in touched files since 2af39f5): chgrp vaultwarden + chmod 0710 on /etc/ssl/private in setup_alpine() and update_alpine(); sandbox denied-before/readable-after/no-sibling-listing, bash -n + shellcheck + diff-check clean; Gauge rev1+rev2 reviews addressed; AI-assistance disclosed and model named in repo template; PR body states no live LXC, sandbox/static checks instead; fixes fresh installs and repairs existing on next update run; opened under the two-open-PR-per-desk cap. 2026-12-17 01:40Z: 2 comments are both github-actions bot (branch test command; script test 4/4 passed, ARM64 info 2/2), 0 reviews, no maintainer feedback; nothing actionable, no push."
     },
     {
       "date": "2026-12-15",

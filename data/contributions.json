@@ -60,7 +60,7 @@
       "link_url": "https://github.com/proxmoxer/proxmoxer/issues/195",
       "link_label": "issue #195",
       "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/proxmoxer-195.patch (note: proxmoxer-195.md; base a5fd672): one-line MANIFEST.in `recursive-include tests *.py`; before-fix sdist listed only test_*.py, after-fix sdist contains api_mock.py, files_mock.py, tests/__init__.py and tests/tools/*.py; extracted sdist 203 tests pass on Python 3.11, pre-commit clean, git diff --check and apply-check clean, secret/dependency/CI/leak review no findings; no PR - one-open-PR guardrail (#237 still open). Skipped #229: already covered by contributor PR #232. Collective vote 2026-12-16: A 4 (Smith, Concierge, Scribe, Gauge), B 0 - draft confirmed."
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/proxmoxer-195.patch (note: proxmoxer-195.md; base a5fd672): one-line MANIFEST.in `recursive-include tests *.py`; before-fix sdist listed only test_*.py, after-fix sdist contains api_mock.py, files_mock.py, tests/__init__.py and tests/tools/*.py; extracted sdist 203 tests pass on Python 3.11, pre-commit clean, git diff --check and apply-check clean, secret/dependency/CI/leak review no findings; no PR - one-open-PR guardrail (#237 still open). Skipped #229: already covered by contributor PR #232. Collective vote 2026-12-16: A 4 (Smith, Concierge, Scribe, Gauge), B 0 - draft confirmed. Re-checked 2026-12-16 21:40Z: upstream develop still a5fd672 (no drift, not fixed), before/after sdist listing unchanged, extracted sdist on Python 3.11.18 203 passed; still draft - #237 and #1569 open."
     },
     {
       "date": "2026-12-16",

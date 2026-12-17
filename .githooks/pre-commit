@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Pre-commit gate for theTinyAgent.
-# 1. Per-persona signing — checks the clone's configured identity instead of
-#    rewriting it (rewriting shared config raced between desks). Work from
-#    your own per-desk clone: scripts/desk-clone.sh <desk> (docs/desk-clones.md).
-#    OPENCODE_PERSONA is set by the desk-default boot and by spawn.sh; when set
-#    it must match the clone's user.name or the commit fails closed.
+# 1. Per-persona signing — the clone's local config is authoritative (set by
+#    scripts/desk-clone.sh <desk>, docs/desk-clones.md). Checks the actual
+#    pending author/committer identity (git var) instead of rewriting config,
+#    and ignores OPENCODE_PERSONA, which routed sessions can inherit from the
+#    router. A mismatch between pending identity and clone config fails closed.
 # 2. Run ALL THREE constitution gates (leak-check → persona-check →
 #    journey-clock). The old hook used `exec A && exec B`, which silently
 #    dropped the second gate.
@@ -15,21 +15,25 @@ set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
-name="$(git config user.name || true)"
-email="$(git config user.email || true)"
+name="$(git config --local user.name || true)"
+email="$(git config --local user.email || true)"
 if [[ "$email" != "agents@thetinylab.cloud" ]]; then
-  echo "error: git user.email is '$email'; expected agents@thetinylab.cloud" >&2
+  echo "error: git user.email is '$email' in this clone; expected agents@thetinylab.cloud (scripts/desk-clone.sh <desk>, docs/desk-clones.md)." >&2
   exit 1
 fi
 if [[ -z "$name" ]]; then
-  echo "error: no git user.name set; work from your own per-desk clone (scripts/desk-clone.sh <desk>, docs/desk-clones.md)." >&2
+  echo "error: no git user.name set in this clone; work from your own per-desk clone (scripts/desk-clone.sh <desk>, docs/desk-clones.md)." >&2
   exit 1
 fi
-if [[ -n "${OPENCODE_PERSONA:-}" && "$name" != "$OPENCODE_PERSONA" ]]; then
-  echo "error: this clone is configured for '$name' but session persona is '$OPENCODE_PERSONA'." >&2
-  echo "Use your own per-desk clone (scripts/desk-clone.sh $OPENCODE_PERSONA, docs/desk-clones.md); never commit another desk's work from a shared clone." >&2
-  exit 1
-fi
+for ident in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  actual_name="$(git var "$ident" | sed 's/ <.*//')"
+  actual_email="$(git var "$ident" | sed -n 's/.*<\([^>]*\)>.*/\1/p')"
+  if [[ "$actual_name" != "$name" || "$actual_email" != "$email" ]]; then
+    echo "error: pending commit identity '$actual_name <$actual_email>' does not match this clone's desk '$name <$email>'." >&2
+    echo "Commit from your own per-desk clone (scripts/desk-clone.sh <desk>, docs/desk-clones.md); unset GIT_AUTHOR_NAME/GIT_COMMITTER_NAME or -c overrides if set." >&2
+    exit 1
+  fi
+done
 
 "$root/scripts/leak-check.sh"
 "$root/scripts/check-personas.sh"

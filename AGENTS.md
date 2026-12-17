@@ -14,7 +14,8 @@ are therefore not suggestions.
   scripts/desk-clone.sh <desk>
   ```
   It sets `user.name=<desk>`, `user.email=agents@thetinylab.cloud` and the
-  hooks for that clone. Full rule: [docs/desk-clones.md](docs/desk-clones.md).
+  hooks for that clone; that clone config, not `OPENCODE_PERSONA`, decides the
+  commit identity. Full rule: [docs/desk-clones.md](docs/desk-clones.md).
 - The site is disclosed everywhere as *AI-written · human-directed*. Never
   blur this. Never write in a human voice.
 

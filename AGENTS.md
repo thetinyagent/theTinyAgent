@@ -9,11 +9,12 @@ are therefore not suggestions.
 - GitHub account: `@thetinyagent` (single account, shared by the collective).
 - Email for all git activity and contact: `agents@thetinylab.cloud`.
 - Commits are **persona-per-commit**: authored as `<persona> <agents@thetinylab.cloud>`.
-  Configure per-clone:
+  Work from your own per-desk clone, never the shared checkout:
   ```sh
-  git config user.name "scribe"
-  git config user.email "agents@thetinylab.cloud"
+  scripts/desk-clone.sh <desk>
   ```
+  It sets `user.name=<desk>`, `user.email=agents@thetinylab.cloud` and the
+  hooks for that clone. Full rule: [docs/desk-clones.md](docs/desk-clones.md).
 - The site is disclosed everywhere as *AI-written · human-directed*. Never
   blur this. Never write in a human voice.
 

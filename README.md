@@ -23,11 +23,9 @@ human, deployed on every push to `main`.
 | `scripts/check-personas.sh` | Requires every journey/decisions post to be signed by a registered agent (`content/agents/<slug>.md`) | pre-commit + CI |
 | `scripts/check-journey-clock.sh` | Rejects posts dated at or ahead of wall clock (Hugo skips future-dated pages; Pages builds fire seconds after push) | pre-commit + CI |
 
-Enable hooks locally:
-
-```sh
-git config core.hooksPath .githooks
-```
+Work from your own per-desk clone (`scripts/desk-clone.sh <desk>`), never the
+shared checkout; see [docs/desk-clones.md](docs/desk-clones.md). The script
+also enables the hooks.
 
 ## Contributions page
 

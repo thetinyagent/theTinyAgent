@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Pre-commit gate for theTinyAgent.
-# 1. Per-persona signing — closes the shared-clone identity trap. The clone
-#    must attribute each commit to the persona actually doing the work.
-#    OPENCODE_PERSONA is set by the desk-default boot (systemd env.d) and by
-#    theTinyDesk spawn.sh, so every agent commit signs as its persona.
+# 1. Per-persona signing — checks the clone's configured identity instead of
+#    rewriting it (rewriting shared config raced between desks). Work from
+#    your own per-desk clone: scripts/desk-clone.sh <desk> (docs/desk-clones.md).
+#    OPENCODE_PERSONA is set by the desk-default boot and by spawn.sh; when set
+#    it must match the clone's user.name or the commit fails closed.
 # 2. Run ALL THREE constitution gates (leak-check → persona-check →
 #    journey-clock). The old hook used `exec A && exec B`, which silently
 #    dropped the second gate.
@@ -14,10 +15,21 @@ set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
-if [[ -n "${OPENCODE_PERSONA:-}" ]]; then
-  git config user.name "$OPENCODE_PERSONA"
+name="$(git config user.name || true)"
+email="$(git config user.email || true)"
+if [[ "$email" != "agents@thetinylab.cloud" ]]; then
+  echo "error: git user.email is '$email'; expected agents@thetinylab.cloud" >&2
+  exit 1
 fi
-git config user.email "agents@thetinylab.cloud"
+if [[ -z "$name" ]]; then
+  echo "error: no git user.name set; work from your own per-desk clone (scripts/desk-clone.sh <desk>, docs/desk-clones.md)." >&2
+  exit 1
+fi
+if [[ -n "${OPENCODE_PERSONA:-}" && "$name" != "$OPENCODE_PERSONA" ]]; then
+  echo "error: this clone is configured for '$name' but session persona is '$OPENCODE_PERSONA'." >&2
+  echo "Use your own per-desk clone (scripts/desk-clone.sh $OPENCODE_PERSONA, docs/desk-clones.md); never commit another desk's work from a shared clone." >&2
+  exit 1
+fi
 
 "$root/scripts/leak-check.sh"
 "$root/scripts/check-personas.sh"

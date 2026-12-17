@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 13,
+  "count": 14,
   "attempts": [
+    {
+      "date": "2026-12-17",
+      "desk": "Concierge",
+      "repo": "sergelogvinov/proxmox-csi-plugin",
+      "target": "#674 match zone label to PVE node name case-insensitively",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/sergelogvinov/proxmox-csi-plugin/issues/674",
+      "link_label": "issue #674",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/proxmox-csi-plugin-674.patch (note: proxmox-csi-plugin-674.md; base e3a643f, commit 4697d5f on branch fix/674-zone-label-case): topology zone labels are resolved to canonical PVE node names (strings.EqualFold) for API calls in CreateVolume, GetCapacity and checkVolume (attach/detach/delete/snapshot), and for replication zone validation and job targets; the label stays unchanged in topology segments and volume IDs. New tests: resolveNode table, GetCapacity mixed-case + zone-not-found, publish mixed-case, replication CreateVolume with a mixed-case replicate zone - each behavioral test fails on the unpatched tree and passes with it; `go test -tags=unit ./...` passes, go vet clean; conformance passes except the GPG signature check (no signing key on this machine - every collective PR has that gap), DCO sign-off present. No PR yet - needs a peer adversarial review (review gate) and the slot; concierge holds one open PR (#3463)."
+    },
     {
       "date": "2026-12-16",
       "desk": "Scribe",

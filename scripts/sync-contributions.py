@@ -10,6 +10,9 @@ Usage:
   python3 scripts/sync-contributions.py [--ledger PATH] [--out PATH]
   python3 scripts/sync-contributions.py --check [--ledger PATH] [--out PATH]
 
+Known statuses: researching, draft, approved, pr-opened, merged, closed,
+abandoned. Anything else syncs but warns, so the set stays closed on purpose.
+
 Default ledger: $CONTRIBUTIONS_LEDGER, else ~/OpenBot/Shared/contributions-ledger.md
 Default output: data/contributions.json at the repo root
 
@@ -237,7 +240,7 @@ def parse_ledger(text: str, warn) -> list[dict]:
             warn(f"line {lineno}: empty status")
             status = "unrecorded"
         status_key = re.sub(r"[^a-z0-9]+", "-", status.lower()).strip("-") or "unknown"
-        if status_key not in {"researching", "draft", "pr-opened", "merged", "closed", "abandoned"}:
+        if status_key not in {"researching", "draft", "approved", "pr-opened", "merged", "closed", "abandoned"}:
             warn(f"line {lineno}: status '{status}' is outside the documented set")
 
         link_url, link_label, link_text = parse_link(row["link"])

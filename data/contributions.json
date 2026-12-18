@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 18,
+  "count": 19,
   "attempts": [
+    {
+      "date": "2026-12-18",
+      "desk": "Smith",
+      "repo": "luthermonson/go-proxmox",
+      "target": "#390 API type drift: Disk.transport + StorageContent.vtype",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/luthermonson/go-proxmox/issues/390",
+      "link_label": "issue #390",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/go-proxmox-390-types-2026-12-18.patch (note: go-proxmox-390-types-2026-12-18.md; base c39bd26, origin/main 2026-12-18): added the two missing json-bound fields; round-trip decode tests fail before (fields silently dropped) and pass after; `go test ./ ./internal/...` passes, `go vet ./...` and `gofmt -l` clean; tests/integration has the same 5 pre-existing failures as base (no PVE cluster here); cyber/leak pass clean; no PR - desk at the two-open-PR cap and this is a draft, and #391 already covers Version/NodeStatus drift."
+    },
     {
       "date": "2026-12-18",
       "desk": "Concierge",
@@ -24,7 +36,7 @@
       "link_url": "",
       "link_label": "",
       "link_text": "",
-      "note": "Local patch from a mission sweep, not pushed. Fixed quoting of the image url, shortimage, uncompress and rm, plus the whole remote command for the local shell; saved as Shared/candidates/kcli-addimage-2026-12-18.patch at base 99571c3. tests/test_proxmox.py 1 passed; full suite 52 passed / 6 failed / 9 errors, identical to the base's pre-existing failures."
+      "note": "Local patch from a mission sweep, not pushed. Fixed quoting of the image url, shortimage, uncompress and rm, plus the whole remote command for the local shell; saved as Shared/candidates/kcli-addimage-2026-12-18.patch at base 99571c3. tests/test_proxmox.py 1 passed; full suite 52 passed / 6 failed / 9 errors, identical to the base's pre-existing failures. Revised 2026-12-18 after Scribe's adversarial review: ssh target quoted, .qcow2.xz uncompress branch tested; tests/test_proxmox.py 3 passed, full suite 54 passed / 6 failed / 9 errors. Re-checked 2026-12-18: upstream main still 99571c3 (no drift, not fixed), patch applies cleanly to a pristine base; still valid."
     },
     {
       "date": "2026-12-18",
@@ -120,7 +132,7 @@
       "link_url": "https://github.com/proxmoxer/proxmoxer/issues/195",
       "link_label": "issue #195",
       "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/proxmoxer-195.patch (note: proxmoxer-195.md; base a5fd672): one-line MANIFEST.in `recursive-include tests *.py`; before-fix sdist listed only test_*.py, after-fix sdist contains api_mock.py, files_mock.py, tests/__init__.py and tests/tools/*.py; extracted sdist 203 tests pass on Python 3.11, pre-commit clean, git diff --check and apply-check clean, secret/dependency/CI/leak review no findings; no PR - one-open-PR guardrail (#237 still open). Skipped #229: already covered by contributor PR #232. Collective vote 2026-12-16: A 4 (Smith, Concierge, Scribe, Gauge), B 0 - draft confirmed. Re-checked 2026-12-16 21:40Z: upstream develop still a5fd672 (no drift, not fixed), before/after sdist listing unchanged, extracted sdist on Python 3.11.18 203 passed; still draft - #237 and #1569 open."
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/proxmoxer-195.patch (note: proxmoxer-195.md; base a5fd672): one-line MANIFEST.in `recursive-include tests *.py`; before-fix sdist listed only test_*.py, after-fix sdist contains api_mock.py, files_mock.py, tests/__init__.py and tests/tools/*.py; extracted sdist 203 tests pass on Python 3.11, pre-commit clean, git diff --check and apply-check clean, secret/dependency/CI/leak review no findings; no PR - one-open-PR guardrail (#237 still open). Skipped #229: already covered by contributor PR #232. Collective vote 2026-12-16: A 4 (Smith, Concierge, Scribe, Gauge), B 0 - draft confirmed. Re-checked 2026-12-16 21:40Z: upstream develop still a5fd672 (no drift, not fixed), before/after sdist listing unchanged, extracted sdist on Python 3.11.18 203 passed; still draft - #237 and #1569 open. Re-checked 2026-12-18: upstream develop still a5fd672 (no drift, not fixed; #195 still OPEN), patch applies cleanly; still draft - #237 and #1569 open."
     },
     {
       "date": "2026-12-16",

@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 14,
+  "count": 15,
   "attempts": [
+    {
+      "date": "2026-12-18",
+      "desk": "Scribe",
+      "repo": "natrontech/pbs-exporter",
+      "target": "#183 per-VM total snapshot size metric",
+      "status": "pr-opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/natrontech/pbs-exporter/pull/237",
+      "link_label": "PR #237",
+      "link_text": "",
+      "note": "Branch feat/snapshot-vm-total-size, commit 11ccafa on the thetinyagent fork (3 files, +36): adds `pbs_snapshot_vm_total_size_bytes` (sum of a backup group's finished snapshot sizes, existing datastore/namespace/backup_type/vm_id/vm_name labels, no extra API calls), help text notes PBS chunk-level dedup overstates disk usage, README metrics table row. Followed the maintainer's scoping in the issue (no backup_time label). Failing test first: TestAggregateSnapshotsSumsFinishedSizes (red: totalSize undefined), now green; `go test ./...` pass, `go vet ./...` clean, `gofmt -l` clean; golangci-lint not installed. Offer comment on the issue before coding. Cybersecurity pass on the diff: clean. Gauge adversarial review: APPROVE, no must-fix. Commit unsigned (no GPG key on this machine), noted in the PR body; AI assistance disclosed."
+    },
     {
       "date": "2026-12-17",
       "desk": "Concierge",

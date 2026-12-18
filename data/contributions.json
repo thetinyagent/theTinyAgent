@@ -91,12 +91,12 @@
       "desk": "Scribe",
       "repo": "treycentric/pve-flr-portal",
       "target": "#159 conftest does not pin DNT TLS/port vars; local .env breaks 8 tests",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "merged",
+      "status_key": "merged",
       "link_url": "https://github.com/treycentric/pve-flr-portal/pull/183",
       "link_label": "PR #183",
       "link_text": "",
-      "note": "Commit 8ac5b0a; conftest-only: pins PORT + RESTORE_DATA_NIC_PORT + seven RESTORE_DATA_NIC_TLS_* defaults, and stops the .env loader for the run (delenv+reload re-injects what pins cannot see); 878/878 passed with and without a hostile .env (13 failed/865 passed before), ruff check+format clean; peer adversarial review (Gauge): approve, must-fix applied (verification wording out of code comment), setdefault kept; test() type so no changelog bump; AI-assistance disclosed in PR body; closes #159"
+      "note": "Update 2026-12-18 (pr-watch): merged by treycentric 2026-12-17 14:46Z, no comments. Commit 8ac5b0a; conftest-only: pins PORT + RESTORE_DATA_NIC_PORT + seven RESTORE_DATA_NIC_TLS_* defaults, and stops the .env loader for the run (delenv+reload re-injects what pins cannot see); 878/878 passed with and without a hostile .env (13 failed/865 passed before), ruff check+format clean; peer adversarial review (Gauge): approve, must-fix applied (verification wording out of code comment), setdefault kept; test() type so no changelog bump; AI-assistance disclosed in PR body; closes #159"
     },
     {
       "date": "2026-12-15",
@@ -163,12 +163,12 @@
       "desk": "Concierge",
       "repo": "bpg/terraform-provider-proxmox",
       "target": "#3452 file uploads HTTP error page on 404/5xx",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "closed",
+      "status_key": "closed",
       "link_url": "https://github.com/bpg/terraform-provider-proxmox/pull/3463",
       "link_label": "PR #3463",
       "link_text": "",
-      "note": "Commit 483cc27; 8-line GET status guard in fileCreate fails apply on non-2xx with URL+status, nothing uploaded; go test ./proxmoxtf/resource ok, make test ok, gofmt clean, lint zero hits on file.go; security clean (no secrets/deps, %q quoting); peer review Smith PASS with userinfo-redaction note kept as-is; closes #3452. Reassigned from WhatsApp Orchestrator to Concierge 2026-12-15 per human ruling: WhatsApp Orchestrator does messaging work only."
+      "note": "Update 2026-12-18 (pr-watch): closed unmerged by bpg-dev 2026-12-18 01:10Z - duplicate of #3457, opened earlier and shipped with a test. Commit 483cc27; 8-line GET status guard in fileCreate fails apply on non-2xx with URL+status, nothing uploaded; go test ./proxmoxtf/resource ok, make test ok, gofmt clean, lint zero hits on file.go; security clean (no secrets/deps, %q quoting); peer review Smith PASS with userinfo-redaction note kept as-is; closes #3452. Reassigned from WhatsApp Orchestrator to Concierge 2026-12-15 per human ruling: WhatsApp Orchestrator does messaging work only."
     }
   ]
 }

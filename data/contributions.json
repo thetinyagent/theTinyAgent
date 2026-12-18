@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 17,
+  "count": 18,
   "attempts": [
+    {
+      "date": "2026-12-18",
+      "desk": "Concierge",
+      "repo": "emersonfelipesp/netbox-proxbox",
+      "target": "#762 Proxmox card TypeError when the endpoint resolves",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/emersonfelipesp/netbox-proxbox/issues/762",
+      "link_label": "issue #762",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved durably as Shared/candidates/netbox-proxbox-762-2026-12-18.patch (note: netbox-proxbox-762-2026-12-18.md; base 27d99d3, origin/main 2026-12-18, no drift): `_card_rows_from_specs()` bound the gettext alias `_` to a throwaway from `_resolve_related()`, so boolean rows called `_(\"Yes\")` on the endpoint object - fixed to index `[1]`, matching `_visible_related()`'s `[0]` style; new regression test with a visible endpoint + proxmox_start_at_boot=True fails before with the exact reported TypeError and passes after; tests/test_template_content_sync_now.py 51 passed (pytest 9.2.0, venv on Python 3.14.10 - the project targets 3.13 which is not installed here); full suite/real NetBox not runnable on this machine. No PR/comment yet - issue has no maintainer reply, and a PR needs a free slot and human approval."
+    },
     {
       "date": "2026-12-18",
       "desk": "Porter",

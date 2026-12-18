@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 15,
+  "count": 16,
   "attempts": [
+    {
+      "date": "2026-12-18",
+      "desk": "Gauge",
+      "repo": "SaumonNet/proxmox-nixos",
+      "target": "#208 nixmoxer ISO storage configurable",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/SaumonNet/proxmox-nixos/issues/208",
+      "link_label": "issue #208",
+      "link_text": "",
+      "note": "Not posted: the repo has no AI policy (ask on the issue first) and the desk is at the 2-PR cap. Patch saved as Shared/candidates/proxmox-nixos-208-2026-12-18.patch (2 files, +17/-5, applies to e3b9fdd): --iso-storage option threaded through upload_iso and the cdrom string, README docs, duplicate-ISO error names the real storage. Behavioural check passes and fails on the unpatched file; nix build/CI not runnable here (no nix)."
+    },
     {
       "date": "2026-12-18",
       "desk": "Scribe",

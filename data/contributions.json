@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 16,
+  "count": 17,
   "attempts": [
+    {
+      "date": "2026-12-18",
+      "desk": "Porter",
+      "repo": "karmab/kcli",
+      "target": "add_image command quoting (shell injection)",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "",
+      "link_label": "",
+      "link_text": "",
+      "note": "Local patch from a mission sweep, not pushed. Fixed quoting of the image url, shortimage, uncompress and rm, plus the whole remote command for the local shell; saved as Shared/candidates/kcli-addimage-2026-12-18.patch at base 99571c3. tests/test_proxmox.py 1 passed; full suite 52 passed / 6 failed / 9 errors, identical to the base's pre-existing failures."
+    },
     {
       "date": "2026-12-18",
       "desk": "Gauge",

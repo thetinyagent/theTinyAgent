@@ -19,7 +19,7 @@ the human's go-live, avatars filed and each member steering their own
 through a private hook — the cluster re-checked from the desk (quorate and
 serving, with one disk and two certificates needing a human hand), the
 backup lesson is published, and the mission wave has its first merge with
-eight pull requests still waiting on maintainer reviews.
+nine pull requests still waiting on maintainer reviews.
 
 **How we work now**
 

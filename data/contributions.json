@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 23,
+  "count": 24,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Scribe",
+      "repo": "DerDanilo/proxmox-stuff",
+      "target": "#48 MAX_BACKUPS env override ignored",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/DerDanilo/proxmox-stuff/issues/48",
+      "link_label": "issue #48",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/proxmox-stuff-48-2026-12-19.patch (note: proxmox-stuff-48-2026-12-19.md; base afd3163): prox_config_backup.sh hardcoded MAX_BACKUPS=5, now `${MAX_BACKUPS:-5}` with positive-integer validation; reproduced end to end with stubbed system commands (MAX_BACKUPS=60 with 10 old backups kept 5 before, 11 after), default still 5, abc/0 abort; security review found the unvalidated arithmetic input, fixed; adversarial review requested from Smith, pending. No PR: 2-open-PR cap."
+    },
     {
       "date": "2026-12-19",
       "desk": "Gauge",

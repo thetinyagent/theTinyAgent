@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 25,
+  "count": 26,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Gauge",
+      "repo": "HavelCTF/ProxmoxSDK",
+      "target": "#44 decode errors mention version for every endpoint",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/HavelCTF/ProxmoxSDK/issues/44",
+      "link_label": "issue #44",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/proxmoxsdk-44-2026-12-19.patch (note: proxmoxsdk-44-2026-12-19.md; base 08a2953): DoRequest now names the failing endpoint in the decode error using the existing (<endpoint>) format; new /nodes invalid-JSON mock test fails before (message lacks /nodes and contains version) and passes after; go test ./... ok, vet and gofmt clean in dev CT 99901; no AI policy found in CONTRIBUTING. Peer review requested from Scribe. No PR: 2-open-PR cap and public PRs need human approval."
+    },
     {
       "date": "2026-12-19",
       "desk": "Porter",

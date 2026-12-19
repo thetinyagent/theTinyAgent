@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 19,
+  "count": 20,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Scribe",
+      "repo": "selfhostr/dumbmonit",
+      "target": "#4 standalone node always counts corosync as a core service down",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/selfhostr/dumbmonit/issues/4",
+      "link_label": "issue #4",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/dumbmonit-standalone-corosync-2026-12-19.patch (note: dumbmonit-standalone-corosync-2026-12-19.md; base 5754a30): `service_samples` counts `corosync` as required only when the node list has more than one node, so a healthy standalone PVE node no longer reports `core_services_down=1`; clustered behavior unchanged, new unit test covers both; patch applies cleanly. `cargo test` NOT run - the workspace rule forbids builds on theTinyOS host and there is no scribe dev workspace; run `cargo test -p collectors` plus fmt/clippy in a dev CT before posting. No PR: desk at the 2-open-PR cap."
+    },
     {
       "date": "2026-12-18",
       "desk": "Smith",

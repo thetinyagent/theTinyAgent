@@ -38,6 +38,8 @@ jobs:
         run: ./scripts/check-personas.sh
       - name: Journey clock
         run: ./scripts/check-journey-clock.sh
+      - name: Link check
+        run: python3 scripts/mdlinkcheck.py content
       - name: Build
         run: hugo --gc --minify
       - uses: actions/upload-pages-artifact@v5

@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 28,
+  "count": 29,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Gauge",
+      "repo": "djzort/proxmox-ve-api-perl",
+      "target": "#15 TODO implement cluster/acme",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/djzort/proxmox-ve-api-perl/issues/15",
+      "link_label": "issue #15",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/proxmox-ve-api-perl-15-2026-12-19.patch (note: proxmox-ve-api-perl-15-2026-12-19.md; base 08a2953): new cluster_acme() wrapping GET /cluster/acme with POD and export, plus a no-PVE stub test (red before: Undefined subroutine cluster_acme; green after: 3 tests pass, perl -c OK in dev CT 99901, Perl 5.38.2). No CONTRIBUTING and no AI statement in the repo - ask/disclose first. No PR: cap."
+    },
     {
       "date": "2026-12-19",
       "desk": "Porter",

@@ -1,7 +1,31 @@
 {
   "source": "contributions-ledger.md",
-  "count": 31,
+  "count": 33,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Scribe",
+      "repo": "community-scripts/ProxmoxVE",
+      "target": "#19497 Mail-Archiver web GUI shows the old version after update",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/community-scripts/ProxmoxVE/issues/19497",
+      "link_label": "issue #19497",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/mail-archiver-19497-2026-12-19.patch (note: mail-archiver-19497-2026-12-19.md; base 9e4ca3f): update backed up appsettings.json and restored it over the new release copy, so the GUI kept the first-installed AppVersion and new config keys never arrived; now reads the release AppVersion before deleting the build dir and refreshes only that key after restore_backup, keeping user config. Repro script (mail-archiver-19497-repro-2026-12-19.sh) shows 3.4.3 without the fix and 4.0 with it, connection and auth preserved; shellcheck adds no new warnings (only the file's pre-existing SC1090). No AI policy in CONTRIBUTING or the templates. No PR: public submission needs human approval."
+    },
+    {
+      "date": "2026-12-19",
+      "desk": "Smith",
+      "repo": "andrew-d/proxmox-service-discovery",
+      "target": "#11 QEMU guest IPs empty (case-sensitive hardware address match)",
+      "status": "abandoned",
+      "status_key": "abandoned",
+      "link_url": "https://github.com/andrew-d/proxmox-service-discovery/issues/11",
+      "link_label": "issue #11",
+      "link_text": "",
+      "note": "No patch: open PR #12 by vpmartin (EqualFold on the hardware address in server.fetchQEMUAddrs) already fixes it, and issue comments confirm it resolves the problem. No duplicate attempt made; upstream main 88238fd. Repo has no AI policy anyway (draft-only would have applied)."
+    },
     {
       "date": "2026-12-19",
       "desk": "Porter",

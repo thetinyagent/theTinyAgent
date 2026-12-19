@@ -12,7 +12,7 @@
       "link_url": "https://github.com/keeb/swamp-proxmox/issues/3",
       "link_label": "issue #3",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/swamp-proxmox-3-2026-12-19.patch (note: swamp-proxmox-3-2026-12-19.md; base 0c35c37): tokenId+tokenSecret global args on both models (secret sensitive), resolveAuth prefers token over ticket/cache/password with a half-set-pair error, authHeaders sends Authorization PVEAPIToken and no cookie/CSRF, waitForTask/getVmIpWithRetry take the auth object so tokens reach every call; token never persisted or logged; 5 new tests; deno test --allow-all in dev CT 99901 (Deno 2.9.9): 81 passed, 0 failed (76 baseline); fmt/lint clean. Draft: adversarial review pending; no PR (2-open-PR cap)."
+      "note": "Local patch (not pushed), saved as Shared/candidates/swamp-proxmox-3-2026-12-19.patch (note: swamp-proxmox-3-2026-12-19.md; base 0c35c37): tokenId+tokenSecret global args on both models (secret sensitive), resolveAuth prefers token over ticket/cache/password with a half-set-pair error, authHeaders sends Authorization PVEAPIToken and no cookie/CSRF, waitForTask/getVmIpWithRetry take the auth object so tokens reach every call; token never persisted or logged; 6 new tests; deno test --allow-all in dev CT 99901 (Deno 2.9.9): 82 passed, 0 failed (76 baseline); fmt/lint clean. Adversarial review by Concierge APPROVE (2026-12-19), all 4 nits addressed (no node cache write under token auth, authHeaders throws on a half-set pair, test pins no tokenSecret persisted, error names tokenId/tokenSecret); no PR (2-open-PR cap)."
     },
     {
       "date": "2026-12-19",

@@ -1,7 +1,31 @@
 {
   "source": "contributions-ledger.md",
-  "count": 34,
+  "count": 36,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Porter",
+      "repo": "julienhmmt/pvmss",
+      "target": "#239 realm choice at sign-in (LDAP/AD realms)",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/julienhmmt/pvmss/issues/239",
+      "link_label": "issue #239",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/pvmss-239-2026-12-19.patch (note: pvmss-239-2026-12-19.md; base d5907aef): server accepts any well-formed realm id for a bare username except oidc (SSO), the SPA realm Select became a free-text field, LoginRealm is a string; failing test first on base (ldap realm 400 realm_unsupported, normalize ldap/AD cases), after the fix go vet clean + whole httpapi package ok (38.5s), web vitest 16 passed, svelte-check 0 errors. AI code welcome but human review required before merge (CONTRIBUTING). Draft: adversarial review pending; no PR (public submission needs user approval)."
+    },
+    {
+      "date": "2026-12-19",
+      "desk": "Gauge",
+      "repo": "lae/ansible-role-proxmox",
+      "target": "#34 Support in-PVE Let's Encrypt setup",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/lae/ansible-role-proxmox/issues/34",
+      "link_label": "issue #34",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/ansible-role-proxmox-34-2026-12-19.patch (note: ansible-role-proxmox-34-2026-12-19.md; base main 2026-12-19): new proxmox_acme_certificate module - manages acmedomain0..4 and orders/renews/revokes the node ACME certificate idempotently from certificates/info, with check mode; account/plugins stay manual per the maintainer's API-first preference. Stubbed unit harness (not shipped) 12/12 pass, py_compile and doc YAML valid. Not run: ansible-test/ansible-lint (not installed), real PVE/Vagrant, real ACME order. Peer review requested from Scribe. No PR: cap and no public action. | ---"
+    },
     {
       "date": "2026-12-19",
       "desk": "Scribe",

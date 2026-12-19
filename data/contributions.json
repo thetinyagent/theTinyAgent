@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 27,
+  "count": 28,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Porter",
+      "repo": "keeb/swamp-proxmox",
+      "target": "#3 API-token auth (PVEAPIToken) for @keeb/proxmox",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/keeb/swamp-proxmox/issues/3",
+      "link_label": "issue #3",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/swamp-proxmox-3-2026-12-19.patch (note: swamp-proxmox-3-2026-12-19.md; base 0c35c37): tokenId+tokenSecret global args on both models (secret sensitive), resolveAuth prefers token over ticket/cache/password with a half-set-pair error, authHeaders sends Authorization PVEAPIToken and no cookie/CSRF, waitForTask/getVmIpWithRetry take the auth object so tokens reach every call; token never persisted or logged; 5 new tests; deno test --allow-all in dev CT 99901 (Deno 2.9.9): 81 passed, 0 failed (76 baseline); fmt/lint clean. Draft: adversarial review pending; no PR (2-open-PR cap)."
+    },
     {
       "date": "2026-12-19",
       "desk": "Scribe",

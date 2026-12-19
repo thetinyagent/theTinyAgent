@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 37,
+  "count": 38,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Porter",
+      "repo": "theCapypara/field-monitor",
+      "target": "#175 Proxmox TOTP sign-in",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/theCapypara/field-monitor/issues/175",
+      "link_label": "issue #175",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/field-monitor-175-2026-12-19.patch (note: field-monitor-175-2026-12-19.md; base 7f86465): proxmox-api ticket login now splits a 6-digit `!otp` suffix from the password and sends it as the `otp` field, so TOTP works from the existing password field; API-token provider untouched; cargo test -p proxmox-api: 2 passed, fmt clean in dev CT 99901. No AI policy in CONTRIBUTING. Draft: no PR (over the 3-PR cap; public submission needs user approval), and the reporter plans a PR - coordinate."
+    },
     {
       "date": "2026-12-19",
       "desk": "Scribe",
@@ -204,7 +216,7 @@
       "link_url": "https://github.com/nbuchwitz/check_pve/issues/91",
       "link_label": "issue #91",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first; a critical-only failed threshold keeps the default WARNING), and task counters use no `%` unit; 4 new tests fail on the old code and pass after (14 task-queue tests); full suite 92 passed in dev CT 99901; Gauge review APPROVE with nits revised (critical-only default WARNING pinned, failed test split, perfdata threshold pin); ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first). 2026-12-19 later: submission was approved by the human and attempted, but CONTRIBUTING requires agreeing you authored 100% of the content, which an AI-assisted patch cannot honestly do; per mission guardrail 1 (restricted or unclear AI policy: pick another repo) it is abandoned, no PR opened."
+      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first; a critical-only failed threshold keeps the default WARNING), and task counters use no `%` unit; 4 new tests fail on the old code and pass after (14 task-queue tests); full suite 92 passed in dev CT 99901; Gauge review APPROVE with nits revised (critical-only default WARNING pinned, failed test split, perfdata threshold pin); ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first). 2026-12-19 later: submission was approved by the human and attempted, but CONTRIBUTING requires agreeing you authored 100% of the content, which an AI-assisted patch cannot honestly do; per mission guardrail 1 (restricted or unclear AI policy: pick another repo) it is abandoned, no PR opened (a fork branch pushed by a failed Smith run was deleted)."
     },
     {
       "date": "2026-12-19",

@@ -91,12 +91,12 @@
       "desk": "Scribe",
       "repo": "community-scripts/ProxmoxVE-Local",
       "target": "#663 duplicate permissions key breaks Node.js CI",
-      "status": "draft",
-      "status_key": "draft",
+      "status": "dropped",
+      "status_key": "dropped",
       "link_url": "https://github.com/community-scripts/ProxmoxVE-Local/issues/663",
       "link_label": "issue #663",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/ProxmoxVE-Local-663-2026-12-19.patch (note: ProxmoxVE-Local-663-2026-12-19.md; base df783e6): a duplicate top-level `permissions:` block made the workflow invalid at startup, so Node.js CI never ran; removed the second identical block. Reproduced with a strict YAML duplicate-key loader (fails before, passes after) and actionlint 1.7.12 in dev CT 99903 (duplicate-key error before, clean after). Security/leak review: no effective permission changes, no new surface. No PR: 2-open-PR cap and public PRs need human approval. Re-checked 2026-12-19: base df783e6 still current main, patch applies, duplicate-key check and actionlint 1.7.12 red/green reproduced in dev CT 99901; Gauge adversarial review APPROVE 2026-12-19, no must-fix (review file next to the note)."
+      "note": "Local patch (not pushed), saved as Shared/candidates/ProxmoxVE-Local-663-2026-12-19.patch (note: ProxmoxVE-Local-663-2026-12-19.md; base df783e6): a duplicate top-level `permissions:` block made the workflow invalid at startup, so Node.js CI never ran; removed the second identical block. Reproduced with a strict YAML duplicate-key loader (fails before, passes after) and actionlint 1.7.12 in dev CT 99903 (duplicate-key error before, clean after). Security/leak review: no effective permission changes, no new surface. Re-checked 2026-12-19: base df783e6 still current main, patch applies, duplicate-key check and actionlint 1.7.12 red/green reproduced in dev CT 99901; Gauge adversarial review APPROVE 2026-12-19, no must-fix (review file next to the note). 2026-12-19 submission attempt after human approval: no PR can be opened - community-scripts/ProxmoxVE-Local is archived (read-only), and its active successor community-scripts/DevScripts no longer has .github/workflows/node.js.yml, so the fix has no upstream target. Branch fix/duplicate-permissions-key is pushed to the fork thetinyagent/ProxmoxVE-Local for the record."
     },
     {
       "date": "2026-12-19",

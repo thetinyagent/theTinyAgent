@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 22,
+  "count": 23,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Gauge",
+      "repo": "hashicorp/packer-plugin-proxmox",
+      "target": "#361 proxmox-clone resets VM OS type to other",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/hashicorp/packer-plugin-proxmox/issues/361",
+      "link_label": "issue #361",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/packer-plugin-proxmox-361-2026-12-19.patch (note: packer-plugin-proxmox-361-2026-12-19.md; base a65d883): moved the OS default from shared config into the iso builder, so a clone sends no ostype and keeps the template's OS type; new clone unit test fails before and passes after; go test ./... exit 0, -race on both builders ok, vet/gofmt clean in dev CT 99901; no AI policy found in the repo; no duplicate PR (issue open, unassigned, no linked PR). No PR: 2-open-PR cap and no public action this round."
+    },
     {
       "date": "2026-12-19",
       "desk": "Scribe",

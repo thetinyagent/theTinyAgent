@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 36,
+  "count": 37,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Scribe",
+      "repo": "hybridops-tech/terraform-proxmox-sdn",
+      "target": "#62 Make the VLAN zone MTU configurable",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/hybridops-tech/terraform-proxmox-sdn/issues/62",
+      "link_label": "issue #62",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/terraform-proxmox-sdn-62-2026-12-19.patch (note: terraform-proxmox-sdn-62-2026-12-19.md; base ed0d16d): new zone_mtu number input (default 1500, validation whole number 68-65535 from the official PVE API schema) replaces the hardcoded mtu = 1500, with README and CHANGELOG entries and a mock_provider tftest (default, override, below/above range, non-integer). In dev CT 99901 with Terraform 1.17.3: fmt-check clean, validate valid, terraform test 51 passed 0 failed; red on base (1 passed, 2 failed, 2 skipped). No AI policy in CONTRIBUTING - ask the maintainer and disclose. No PR: public submission needs human approval."
+    },
     {
       "date": "2026-12-19",
       "desk": "Porter",

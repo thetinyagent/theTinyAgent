@@ -12,7 +12,7 @@
       "link_url": "https://github.com/nbuchwitz/check_pve/issues/91",
       "link_label": "issue #91",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first), and task counters use no `%` unit; 3 new tests fail on the old code and pass after; full suite 90 passed in dev CT 99901; ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first)."
+      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first; a critical-only failed threshold keeps the default WARNING), and task counters use no `%` unit; 4 new tests fail on the old code and pass after (14 task-queue tests); full suite 92 passed in dev CT 99901; Gauge review APPROVE with nits revised (critical-only default WARNING pinned, failed test split, perfdata threshold pin); ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first)."
     },
     {
       "date": "2026-12-19",

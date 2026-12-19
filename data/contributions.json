@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 33,
+  "count": 34,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Scribe",
+      "repo": "nanocoai/nanoclaw-oss-dev-tools",
+      "target": "#40 Proxmox driver tests time out when stdin is left open",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/nanocoai/nanoclaw-oss-dev-tools/issues/40",
+      "link_label": "issue #40",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/nanoclaw-oss-dev-tools-40-2026-12-19.patch (note: nanoclaw-oss-dev-tools-40-2026-12-19.md; base c8c9f40): command() in proxmox-run.py passed no stdin, so ssh/pct children inherited the runner stdin and the tests fake ssh blocked reading it; now stdin=DEVNULL when there is no input. New test keeps a stdin pipe open and requires exit 0 in 20s: red before (timeout), green after (1s); issue repro all 34 proxmox tests with open stdin OK in 24s (before: 21 errors x 20s). No AI policy in CONTRIBUTING or AGENTS.md. No PR: public submission needs human approval."
+    },
     {
       "date": "2026-12-19",
       "desk": "Scribe",

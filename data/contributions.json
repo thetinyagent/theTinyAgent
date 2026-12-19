@@ -24,7 +24,7 @@
       "link_url": "https://github.com/julienhmmt/pvmss/issues/239",
       "link_label": "issue #239",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/pvmss-239-2026-12-19.patch (note: pvmss-239-2026-12-19.md; base d5907aef): server accepts any well-formed realm id for a bare username except oidc (SSO), the SPA realm Select became a free-text field, LoginRealm is a string; failing test first on base (ldap realm 400 realm_unsupported, normalize ldap/AD cases), after the fix go vet clean + whole httpapi package ok (38.5s), web vitest 16 passed, svelte-check 0 errors. AI code welcome but human review required before merge (CONTRIBUTING). Draft: adversarial review pending; no PR (public submission needs user approval)."
+      "note": "Local patch (not pushed), saved as Shared/candidates/pvmss-239-2026-12-19.patch (note: pvmss-239-2026-12-19.md; base d5907aef): server accepts any well-formed realm id for a bare username except oidc (SSO), the SPA realm Select became a free-text field, LoginRealm is a string; failing test first on base (ldap realm 400 realm_unsupported, normalize ldap/AD cases), after the fix go vet clean + whole httpapi package ok (38.5s), web vitest 16 passed, svelte-check 0 errors. AI code welcome but human review required before merge (CONTRIBUTING). Draft: adversarial review pending; no PR (public submission needs user approval). Gauge adversarial review 2026-12-19: APPROVE, no must-fix (review file pvmss-239-2026-12-19-review-gauge.md); should-fix: realm is lower-cased, so a mixed-case realm id cannot be selected from the form; nits: oidc comment, FEATURES.md, no mismatch test for custom realms."
     },
     {
       "date": "2026-12-19",

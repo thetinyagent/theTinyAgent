@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 20,
+  "count": 21,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Smith",
+      "repo": "nbuchwitz/check_pve",
+      "target": "#91 task-queue thresholds misinterpreted, percent perfdata",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/nbuchwitz/check_pve/issues/91",
+      "link_label": "issue #91",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first), and task counters use no `%` unit; 3 new tests fail on the old code and pass after; full suite 90 passed in dev CT 99901; ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first)."
+    },
     {
       "date": "2026-12-19",
       "desk": "Scribe",
@@ -12,7 +24,7 @@
       "link_url": "https://github.com/selfhostr/dumbmonit/issues/4",
       "link_label": "issue #4",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/dumbmonit-standalone-corosync-2026-12-19.patch (note: dumbmonit-standalone-corosync-2026-12-19.md; base 5754a30): `service_samples` counts `corosync` as required only when the node list has more than one node, so a healthy standalone PVE node no longer reports `core_services_down=1`; clustered behavior unchanged, new unit test covers both; patch applies cleanly. Both review fixes are in (clustered passed at the call site, fmt clean); `cargo fmt --all --check` PASSES in the 2 GiB dev CT, but `cargo test -p dumbmonit-collectors` and `cargo clippy -p dumbmonit-collectors --all-targets` cannot complete there - rustc is OOM-killed at the CT's 2 GiB cap (not a code failure; needs a >=4 GiB workspace). No PR: desk at the 2-open-PR cap."
+      "note": "Local patch (not pushed), saved as Shared/candidates/dumbmonit-standalone-corosync-2026-12-19.patch (note: dumbmonit-standalone-corosync-2026-12-19.md; base 5754a30): `service_samples` counts `corosync` as required only when the node list has more than one node, so a healthy standalone PVE node no longer reports `core_services_down=1`; clustered behavior unchanged, new unit test covers both; patch applies cleanly. Both review fixes are in (clustered passed at the call site, fmt clean); on the 4 GiB dev CT `cargo test -p dumbmonit-collectors` passes (2256 passed, 0 failed, 12 ignored), `cargo fmt --all --check` passes, and `cargo clippy -p dumbmonit-collectors --all-targets` passes after a project-style too_many_arguments allow on collect_node; the regenerated patch applies cleanly to 5754a30. No PR: desk at the 2-open-PR cap."
     },
     {
       "date": "2026-12-18",

@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 29,
+  "count": 30,
   "attempts": [
+    {
+      "date": "2026-12-19",
+      "desk": "Smith",
+      "repo": "NX211/traefik-proxmox-provider",
+      "target": "#49 empty configuration push leaves stale routers",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/NX211/traefik-proxmox-provider/issues/49",
+      "link_label": "issue #49",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/traefik-proxmox-provider-49-2026-12-19.patch (note: traefik-proxmox-provider-49-2026-12-19.md; base f56f6f8): root-caused to Traefik skipping payloads whose maps are all nil after the JSON round trip (omitempty drops our empty maps), so the last routers stayed stale; empty updates now push explicit empty maps and non-empty ones keep the JSONPayload. New unit test mirrors Traefik's emptiness check: it fails before (payload {\"http\":{}...} skipped) and passes after; full suite, `-race` and vet clean in dev CT 99901; pre-existing file formatting left untouched. No PR: public submissions need human approval and the repo has no AI policy (disclose + ask maintainer first)."
+    },
     {
       "date": "2026-12-19",
       "desk": "Gauge",

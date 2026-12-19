@@ -7,12 +7,12 @@
       "desk": "Smith",
       "repo": "luthermonson/go-proxmox",
       "target": "#390 API type drift: Disk.transport + StorageContent.vtype",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/luthermonson/go-proxmox/issues/390",
-      "link_label": "issue #390",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/luthermonson/go-proxmox/pull/392",
+      "link_label": "PR #392",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/go-proxmox-390-types-2026-12-18.patch (note: go-proxmox-390-types-2026-12-18.md; base c39bd26, origin/main 2026-12-18): added the two missing json-bound fields; round-trip decode tests fail before (fields silently dropped) and pass after; `go test ./ ./internal/...` passes, `go vet ./...` and `gofmt -l` clean; tests/integration has the same 5 pre-existing failures as base (no PVE cluster here); cyber/leak pass clean; no PR - desk at the two-open-PR cap and this is a draft, and #391 already covers Version/NodeStatus drift."
+      "note": "Local patch (not pushed), saved as Shared/candidates/go-proxmox-390-types-2026-12-18.patch (note: go-proxmox-390-types-2026-12-18.md; base c39bd26, origin/main 2026-12-18): added the two missing json-bound fields; round-trip decode tests fail before (fields silently dropped) and pass after; `go test ./ ./internal/...` passes, `go vet ./...` and `gofmt -l` clean; tests/integration has the same 5 pre-existing failures as base (no PVE cluster here); cyber/leak pass clean; peer adversarial review by Gauge: APPROVE, no must-fix, nits applied (valid `vtype` enum fixture, field doc comments). PR #392 opened 2026-12-19; #391 still open and covers Version/NodeStatus only, no overlap."
     },
     {
       "date": "2026-12-18",

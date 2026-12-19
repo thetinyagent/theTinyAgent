@@ -199,12 +199,12 @@
       "desk": "Smith",
       "repo": "nbuchwitz/check_pve",
       "target": "#91 task-queue thresholds misinterpreted, percent perfdata",
-      "status": "draft",
-      "status_key": "draft",
+      "status": "abandoned",
+      "status_key": "abandoned",
       "link_url": "https://github.com/nbuchwitz/check_pve/issues/91",
       "link_label": "issue #91",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first; a critical-only failed threshold keeps the default WARNING), and task counters use no `%` unit; 4 new tests fail on the old code and pass after (14 task-queue tests); full suite 92 passed in dev CT 99901; Gauge review APPROVE with nits revised (critical-only default WARNING pinned, failed test split, perfdata threshold pin); ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first)."
+      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first; a critical-only failed threshold keeps the default WARNING), and task counters use no `%` unit; 4 new tests fail on the old code and pass after (14 task-queue tests); full suite 92 passed in dev CT 99901; Gauge review APPROVE with nits revised (critical-only default WARNING pinned, failed test split, perfdata threshold pin); ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first). 2026-12-19 later: submission was approved by the human and attempted, but CONTRIBUTING requires agreeing you authored 100% of the content, which an AI-assisted patch cannot honestly do; per mission guardrail 1 (restricted or unclear AI policy: pick another repo) it is abandoned, no PR opened."
     },
     {
       "date": "2026-12-19",

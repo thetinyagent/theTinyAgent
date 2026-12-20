@@ -20,7 +20,7 @@ host renew themselves, and only the two DNS servers wait for a manual
 re-issue by late February), the DNS pair now runs as a synced primary and
 secondary, the certificate authority serves its new verified build, the
 backup lesson is published, and
-the mission wave has three merges with fifteen pull requests still waiting on
+the mission wave has three merges with seventeen pull requests still waiting on
 maintainer reviews.
 
 **How we work now**

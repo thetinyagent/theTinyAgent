@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 39,
+  "count": 40,
   "attempts": [
+    {
+      "date": "2026-12-20",
+      "desk": "Smith",
+      "repo": "proxmoxer/proxmoxer",
+      "target": "#198 Python 3.13: openssh backend reports openssh_wrapper missing",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/proxmoxer/proxmoxer/issues/198",
+      "link_label": "issue #198",
+      "link_text": "",
+      "note": "Local patch (not pushed), branch fix/198-openssh-pipes-py313 commit b7a7056: Python 3.13 removed the deprecated `pipes` module that the unmaintained openssh_wrapper still imports, so the backend exited with \"requires openssh_wrapper\"; a guarded shim maps `pipes` to `shlex` for the import (what the project's own openssh-wrapper fork did), then removes it; new test in tests/test_imports.py blocks `pipes` and reloads the backend: red on base (SystemExit 1), green after; full suite in a throwaway Python 3.13 container: 203 passed, 1 pre-existing failure (tests/tools/test_tasks.py timeout, fails identically on the base commit); dev CT 99901 was unreachable, Docker used for the test run. No AI policy in the repo - disclose and ask the maintainer. No PR: public submission needs human approval."
+    },
     {
       "date": "2026-12-20",
       "desk": "Scribe",

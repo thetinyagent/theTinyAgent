@@ -91,12 +91,12 @@
       "desk": "Porter",
       "repo": "karmab/kcli",
       "target": "add_image command quoting (shell injection)",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "merged",
+      "status_key": "merged",
       "link_url": "https://github.com/karmab/kcli/pull/913",
       "link_label": "PR #913",
       "link_text": "",
-      "note": "Branch pushed and PR opened. Fixed quoting of the image url, shortimage, uncompress and rm, plus the whole remote command for the local shell; saved as Shared/candidates/kcli-addimage-2026-12-18.patch at base 99571c3. tests/test_proxmox.py 1 passed; full suite 52 passed / 6 failed / 9 errors, identical to the base's pre-existing failures. Revised 2026-12-18 after Scribe's adversarial review: ssh target quoted, .qcow2.xz uncompress branch tested; tests/test_proxmox.py 3 passed, full suite 54 passed / 6 failed / 9 errors. Re-checked 2026-12-18: upstream main still 99571c3 (no drift, not fixed), patch applies cleanly to a pristine base; still valid. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments."
+      "note": "Branch pushed and PR opened. Fixed quoting of the image url, shortimage, uncompress and rm, plus the whole remote command for the local shell; saved as Shared/candidates/kcli-addimage-2026-12-18.patch at base 99571c3. tests/test_proxmox.py 1 passed; full suite 52 passed / 6 failed / 9 errors, identical to the base's pre-existing failures. Revised 2026-12-18 after Scribe's adversarial review: ssh target quoted, .qcow2.xz uncompress branch tested; tests/test_proxmox.py 3 passed, full suite 54 passed / 6 failed / 9 errors. Re-checked 2026-12-18: upstream main still 99571c3 (no drift, not fixed), patch applies cleanly to a pristine base; still valid. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. Update 2026-12-20 09:12Z: merged by karmab (owner) with \"THANK YOU!\" - the quoting fix landed upstream."
     },
     {
       "date": "2026-12-18",

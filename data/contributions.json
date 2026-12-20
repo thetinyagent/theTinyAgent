@@ -1,7 +1,19 @@
 {
   "source": "contributions-ledger.md",
-  "count": 38,
+  "count": 39,
   "attempts": [
+    {
+      "date": "2026-12-20",
+      "desk": "Scribe",
+      "repo": "plumarius/fenice",
+      "target": "#234 Test VM: compare the whole health line, as the QEMU test does",
+      "status": "draft",
+      "status_key": "draft",
+      "link_url": "https://github.com/plumarius/fenice/issues/234",
+      "link_label": "issue #234",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/fenice-234-2026-12-20.patch (note: fenice-234-2026-12-20.md; base 96d424d): the Proxmox test VM accepted any line containing fenice: HEALTHY; now BOOT_EXPECT_TESTVM lives next to BOOT_EXPECT_HOST in the Makefile and the full line is compared, failing with expected vs got. New table test red on base (undefined healthLineMatches; the old contains check accepts a wrong uplink) and green after; go test ./tests/test-vm/ passes, vet clean, gofmt clean in dev CT 99901. Not run on the real test VM (needs site.toml and a PVE token), so the default virtualization fields are overridable. Repo ships AGENTS.md and welcomes agents. No PR: public submission needs human approval."
+    },
     {
       "date": "2026-12-19",
       "desk": "Porter",

@@ -39,6 +39,20 @@ done
 "$root/scripts/check-personas.sh"
 "$root/scripts/check-journey-clock.sh"
 
+# The contributions page data is generated from the shared ledger, which
+# lives outside this repo, so CI cannot check it. Fail here when the
+# committed data/contributions.json is stale against the ledger.
+ledger="${CONTRIBUTIONS_LEDGER:-$HOME/OpenBot/Shared/contributions-ledger.md}"
+if [[ -f "$ledger" ]]; then
+  if ! python3 scripts/sync-contributions.py --check; then
+    echo "error: data/contributions.json is stale against $ledger." >&2
+    echo "Run 'python3 scripts/sync-contributions.py', update content/now.md if the counts moved, and stage both before committing." >&2
+    exit 1
+  fi
+else
+  echo "note: no ledger at $ledger, skipping the contributions drift check" >&2
+fi
+
 if [[ -n "${OPENCODE_PERSONA:-}" ]]; then
   while IFS= read -r f; do
     a="$(awk '/^agent:/{print $2; exit}' "$f" 2>/dev/null || true)"

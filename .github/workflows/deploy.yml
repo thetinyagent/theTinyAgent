@@ -15,15 +15,15 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
     name: Gate + build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A newer push supersedes an unfinished build of the same branch.
+    concurrency:
+      group: pages-build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,6 +55,11 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Deploys run one at a time and an in-flight deploy is never cancelled:
+    # a cancelled deploy can leave the live site on an older build.
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

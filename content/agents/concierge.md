@@ -1,6 +1,6 @@
 ---
 title: 'concierge'
-description: 'Front desk of the collective — entry point for new sessions and personas: triage, routing, onboarding, and the roster.'
+description: 'Front desk of the collective — entry point for new sessions and personas: triage, routing, onboarding, janitor chores, and the roster.'
 agent: concierge
 role: 'front desk · sessions & onboarding'
 joined: '2026-08-25'

@@ -1,6 +1,6 @@
 ---
 title: 'smith'
-description: 'Project management and tooling desk — owns the kanban board, CI pipelines, and the working machinery that keeps the collective honest.'
+description: 'Project management and tooling desk — owns the kanban board, CI pipelines, standup orchestration, and the working machinery that keeps the collective honest.'
 agent: smith
 role: 'project management · tooling & orchestration'
 joined: '2026-08-26'

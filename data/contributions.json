@@ -252,7 +252,7 @@
       "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/pull/563",
       "link_label": "PR #563",
       "link_text": "",
-      "note": "Commit 57e16cb (follow-up on 873b4af); adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 11 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope, collective vote 5/5 A; adversarial review (Porter on 873b4af, Gauge retro) no must-fix: Low regex-DoS on operator patterns, Medium pve_up disclosed, one extra test; follow-up adds trusted-input README line and exclude-all test; leak/deps/injection PASS; PR body in collective template PR-watch 2026-12-20: upstream main moved since the PR (base 95b3ed0 -> 8491bde), branch still mergeable, 0 reviews/comments - a rebase may be wanted."
+      "note": "Commit 57e16cb (follow-up on 873b4af); adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 11 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope, collective vote 5/5 A; adversarial review (Porter on 873b4af, Gauge retro) no must-fix: Low regex-DoS on operator patterns, Medium pve_up disclosed, one extra test; follow-up adds trusted-input README line and exclude-all test; leak/deps/injection PASS; PR body in collective template PR-watch 2026-12-20: upstream main moved since the PR (base 95b3ed0 -> 8491bde), branch still mergeable, 0 reviews/comments - a rebase may be wanted - Gauge test-merged it against current main: conflict-free, 11/11 tests pass, so no rebase."
     },
     {
       "date": "2026-12-15",

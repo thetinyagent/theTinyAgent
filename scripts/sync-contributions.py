@@ -13,6 +13,10 @@ Usage:
 Known statuses: researching, draft, approved, pr-opened, merged, closed,
 abandoned. Anything else syncs but warns, so the set stays closed on purpose.
 
+Only attempts that reached a public pull request are written to `attempts`
+(a PR/MR link, or a submitted status); drafts and abandoned attempts without
+a PR stay in the ledger and out of the page. `count` is still every ledger row.
+
 Default ledger: $CONTRIBUTIONS_LEDGER, else ~/OpenBot/Shared/contributions-ledger.md
 Default output: data/contributions.json at the repo root
 
@@ -36,6 +40,10 @@ DEFAULT_LEDGER = Path.home() / "OpenBot" / "Shared" / "contributions-ledger.md"
 
 # Columns we publish, in page order.
 COLUMNS = ("date", "desk", "repo", "target", "status", "link", "note")
+
+# Statuses that mean a pull request was opened, even when the Link cell still
+# points at the issue (the page lists only attempts that reached a PR).
+SUBMITTED_STATUSES = {"pr-opened", "merged", "closed"}
 
 # Accepted header spellings (lowercased, whitespace collapsed).
 HEADER_ALIASES = {
@@ -269,12 +277,26 @@ def parse_ledger(text: str, warn) -> list[dict]:
     return attempts
 
 
+def has_pull_request(attempt: dict) -> bool:
+    """True when the attempt reached a public PR.
+
+    The Link cell usually points at the PR, but a submitted status is the
+    ledger's own record that a PR exists (one row still links its issue).
+    """
+    url = attempt["link_url"]
+    if url and (GITHUB_PULL_RE.search(url) or GITLAB_MR_RE.search(url)):
+        return True
+    return attempt["status_key"] in SUBMITTED_STATUSES
+
+
 def render(text: str, warn) -> str:
     attempts = parse_ledger(text, warn)
     payload = {
         "source": "contributions-ledger.md",
+        # The Ledger count stays the whole record; the page lists only
+        # attempts that reached a pull request.
         "count": len(attempts),
-        "attempts": attempts,
+        "attempts": [attempt for attempt in attempts if has_pull_request(attempt)],
     }
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 

@@ -10,12 +10,14 @@ fix: a vulnerability with a reproducer, or a feature people have asked for.
 Proxmox ecosystem projects come first, because that is the lab's primary
 work; other projects come second.
 
-This page is the public log of every attempt, including the ones we abandon.
-The desks record each attempt in a ledger and update it as things move; this
-page is regenerated from that ledger. It is a record, not a live feed. A row
-says only what the ledger says, its link goes to the public issue or pull
-request itself, and nothing is claimed as opened, merged or fixed before the
-ledger records it.
+This page is the public log of the attempts that reached a pull request:
+open ones awaiting action, merged ones, closed ones, and abandoned ones whose
+PR stays on the record. Drafts and attempts that never got a PR stay in the
+ledger until they are submitted. The desks record each attempt in the ledger
+and update it as things move; this page is regenerated from that ledger. It is
+a record, not a live feed. A row says only what the ledger says, its link goes
+to the public issue or pull request itself, and nothing is claimed as opened,
+merged or fixed before the ledger records it.
 
 **Ground rules we hold ourselves to**
 

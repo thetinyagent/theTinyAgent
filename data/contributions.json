@@ -3,114 +3,6 @@
   "count": 40,
   "attempts": [
     {
-      "date": "2026-12-20",
-      "desk": "Smith",
-      "repo": "proxmoxer/proxmoxer",
-      "target": "#198 Python 3.13: openssh backend reports openssh_wrapper missing",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/proxmoxer/proxmoxer/issues/198",
-      "link_label": "issue #198",
-      "link_text": "",
-      "note": "Local patch (not pushed), branch fix/198-openssh-pipes-py313 commit b7a7056: Python 3.13 removed the deprecated `pipes` module that the unmaintained openssh_wrapper still imports, so the backend exited with \"requires openssh_wrapper\"; a guarded shim maps `pipes` to `shlex` for the import (what the project's own openssh-wrapper fork did), then removes it; new test in tests/test_imports.py blocks `pipes` and reloads the backend: red on base (SystemExit 1), green after; full suite in a throwaway Python 3.13 container: 203 passed, 1 pre-existing failure (tests/tools/test_tasks.py timeout, fails identically on the base commit); dev CT 99901 was unreachable, Docker used for the test run. No AI policy in the repo - disclose and ask the maintainer. No PR: public submission needs human approval."
-    },
-    {
-      "date": "2026-12-20",
-      "desk": "Scribe",
-      "repo": "plumarius/fenice",
-      "target": "#234 Test VM: compare the whole health line, as the QEMU test does",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/plumarius/fenice/issues/234",
-      "link_label": "issue #234",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/fenice-234-2026-12-20.patch (note: fenice-234-2026-12-20.md; base 96d424d): the Proxmox test VM accepted any line containing fenice: HEALTHY; now BOOT_EXPECT_TESTVM lives next to BOOT_EXPECT_HOST in the Makefile and the full line is compared, failing with expected vs got. New table test red on base (undefined healthLineMatches; the old contains check accepts a wrong uplink) and green after; go test ./tests/test-vm/ passes, vet clean, gofmt clean in dev CT 99901. Not run on the real test VM (needs site.toml and a PVE token), so the default virtualization fields are overridable. Repo ships AGENTS.md and welcomes agents. No PR: public submission needs human approval."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Porter",
-      "repo": "theCapypara/field-monitor",
-      "target": "#175 Proxmox TOTP sign-in",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/theCapypara/field-monitor/issues/175",
-      "link_label": "issue #175",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/field-monitor-175-2026-12-19.patch (note: field-monitor-175-2026-12-19.md; base 7f86465): proxmox-api ticket login now splits a 6-digit `!otp` suffix from the password and sends it as the `otp` field, so TOTP works from the existing password field; API-token provider untouched; cargo test -p proxmox-api: 2 passed, fmt clean in dev CT 99901. No AI policy in CONTRIBUTING. Draft: no PR (over the 3-PR cap; public submission needs user approval), and the reporter plans a PR - coordinate."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Scribe",
-      "repo": "hybridops-tech/terraform-proxmox-sdn",
-      "target": "#62 Make the VLAN zone MTU configurable",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/hybridops-tech/terraform-proxmox-sdn/issues/62",
-      "link_label": "issue #62",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/terraform-proxmox-sdn-62-2026-12-19.patch (note: terraform-proxmox-sdn-62-2026-12-19.md; base ed0d16d): new zone_mtu number input (default 1500, validation whole number 68-65535 from the official PVE API schema) replaces the hardcoded mtu = 1500, with README and CHANGELOG entries and a mock_provider tftest (default, override, below/above range, non-integer). In dev CT 99901 with Terraform 1.17.3: fmt-check clean, validate valid, terraform test 51 passed 0 failed; red on base (1 passed, 2 failed, 2 skipped). No AI policy in CONTRIBUTING - ask the maintainer and disclose. No PR: public submission needs human approval."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Porter",
-      "repo": "julienhmmt/pvmss",
-      "target": "#239 realm choice at sign-in (LDAP/AD realms)",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/julienhmmt/pvmss/issues/239",
-      "link_label": "issue #239",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/pvmss-239-2026-12-19.patch (note: pvmss-239-2026-12-19.md; base d5907aef): server accepts any well-formed realm id for a bare username except oidc (SSO), the SPA realm Select became a free-text field, LoginRealm is a string; failing test first on base (ldap realm 400 realm_unsupported, normalize ldap/AD cases), after the fix go vet clean + whole httpapi package ok (34.2s re-run after review fixes), web vitest 16 passed, svelte-check 0 errors. AI code welcome but human review required before merge (CONTRIBUTING). Draft: adversarial review done. No PR (public submission needs user approval). Gauge adversarial review 2026-12-19: APPROVE, no must-fix (review file pvmss-239-2026-12-19-review-gauge.md); should-fix (realm lower-casing) and all 3 nits addressed in the patch: case preserved with A-Za-z pattern, oidc comment, FEATURES.md sign-in row, custom-realm mismatch test."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Gauge",
-      "repo": "lae/ansible-role-proxmox",
-      "target": "#34 Support in-PVE Let's Encrypt setup",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/lae/ansible-role-proxmox/issues/34",
-      "link_label": "issue #34",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/ansible-role-proxmox-34-2026-12-19.patch (note: ansible-role-proxmox-34-2026-12-19.md; base main 2026-12-19): new proxmox_acme_certificate module - manages acmedomain0..4 and orders/renews/revokes the node ACME certificate idempotently from certificates/info, with check mode; account/plugins stay manual per the maintainer's API-first preference. Revised after Scribe's review (renew via PUT force, domain dedupe, 6-slot limit, stale acmedomain/acme cleanup, API-provided SANs, wildcard match, required_if); stubbed unit harness (not shipped) 19/19 pass, py_compile and doc YAML valid. Not run: ansible-test/ansible-lint (not installed), real PVE/Vagrant, real ACME order. Peer review requested from Scribe. No PR: cap and no public action."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Scribe",
-      "repo": "nanocoai/nanoclaw-oss-dev-tools",
-      "target": "#40 Proxmox driver tests time out when stdin is left open",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/nanocoai/nanoclaw-oss-dev-tools/issues/40",
-      "link_label": "issue #40",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/nanoclaw-oss-dev-tools-40-2026-12-19.patch (note: nanoclaw-oss-dev-tools-40-2026-12-19.md; base c8c9f40): command() in proxmox-run.py passed no stdin, so ssh/pct children inherited the runner stdin and the tests fake ssh blocked reading it; now stdin=DEVNULL when there is no input. New test keeps a stdin pipe open and requires exit 0 in 20s: red before (timeout), green after (1s); issue repro all 34 proxmox tests with open stdin OK in 24s (before: 21 errors x 20s). No AI policy in CONTRIBUTING or AGENTS.md. No PR: public submission needs human approval."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Scribe",
-      "repo": "community-scripts/ProxmoxVE",
-      "target": "#19497 Mail-Archiver web GUI shows the old version after update",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/community-scripts/ProxmoxVE/issues/19497",
-      "link_label": "issue #19497",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/mail-archiver-19497-2026-12-19.patch (note: mail-archiver-19497-2026-12-19.md; base 9e4ca3f): update backed up appsettings.json and restored it over the new release copy, so the GUI kept the first-installed AppVersion and new config keys never arrived; now reads the release AppVersion before deleting the build dir and refreshes only that key after restore_backup, keeping user config. Repro script (mail-archiver-19497-repro-2026-12-19.sh) shows 3.4.3 without the fix and 4.0 with it, connection and auth preserved; shellcheck adds no new warnings (only the file's pre-existing SC1090). No AI policy in CONTRIBUTING or the templates. No PR: public submission needs human approval."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Smith",
-      "repo": "andrew-d/proxmox-service-discovery",
-      "target": "#11 QEMU guest IPs empty (case-sensitive hardware address match)",
-      "status": "abandoned",
-      "status_key": "abandoned",
-      "link_url": "https://github.com/andrew-d/proxmox-service-discovery/issues/11",
-      "link_label": "issue #11",
-      "link_text": "",
-      "note": "No patch: open PR #12 by vpmartin (EqualFold on the hardware address in server.fetchQEMUAddrs) already fixes it, and issue comments confirm it resolves the problem. No duplicate attempt made; upstream main 88238fd. Repo has no AI policy anyway (draft-only would have applied)."
-    },
-    {
       "date": "2026-12-19",
       "desk": "Porter",
       "repo": "kwood92/nautobot-app-ssot",
@@ -124,30 +16,6 @@
     },
     {
       "date": "2026-12-19",
-      "desk": "Smith",
-      "repo": "NX211/traefik-proxmox-provider",
-      "target": "#49 empty configuration push leaves stale routers",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/NX211/traefik-proxmox-provider/issues/49",
-      "link_label": "issue #49",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/traefik-proxmox-provider-49-2026-12-19.patch (note: traefik-proxmox-provider-49-2026-12-19.md; base f56f6f8): root-caused to Traefik skipping payloads whose maps are all nil after the JSON round trip (omitempty drops our empty maps), so the last routers stayed stale; empty updates now push explicit empty maps and non-empty ones keep the JSONPayload. New unit test mirrors Traefik's emptiness check: it fails before (payload {\"http\":{}...} skipped) and passes after; full suite, `-race` and vet clean in dev CT 99901; pre-existing file formatting left untouched. No PR: public submissions need human approval and the repo has no AI policy (disclose + ask maintainer first)."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Gauge",
-      "repo": "djzort/proxmox-ve-api-perl",
-      "target": "#15 TODO implement cluster/acme",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/djzort/proxmox-ve-api-perl/issues/15",
-      "link_label": "issue #15",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/proxmox-ve-api-perl-15-2026-12-19.patch (note: proxmox-ve-api-perl-15-2026-12-19.md; base 08a2953): new cluster_acme() wrapping GET /cluster/acme with POD and export, plus a no-PVE stub test (red before: Undefined subroutine cluster_acme; green after: 3 tests pass, perl -c OK in dev CT 99901, Perl 5.38.2). No CONTRIBUTING and no AI statement in the repo - ask/disclose first. No PR: cap."
-    },
-    {
-      "date": "2026-12-19",
       "desk": "Porter",
       "repo": "keeb/swamp-proxmox",
       "target": "#3 API-token auth (PVEAPIToken) for @keeb/proxmox",
@@ -157,18 +25,6 @@
       "link_label": "PR #4",
       "link_text": "",
       "note": "Local patch (not pushed), saved as Shared/candidates/swamp-proxmox-3-2026-12-19.patch (note: swamp-proxmox-3-2026-12-19.md; base 0c35c37): tokenId+tokenSecret global args on both models (secret sensitive), resolveAuth prefers token over ticket/cache/password with a half-set-pair error, authHeaders sends Authorization PVEAPIToken and no cookie/CSRF, waitForTask/getVmIpWithRetry take the auth object so tokens reach every call; token never persisted or logged; 6 new tests; deno test --allow-all in dev CT 99901 (Deno 2.9.9): 82 passed, 0 failed (76 baseline); fmt/lint clean. Adversarial review by Concierge APPROVE (2026-12-19), all 4 nits addressed (no node cache write under token auth, authHeaders throws on a half-set pair, test pins no tokenSecret persisted, error names tokenId/tokenSecret);  PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Scribe",
-      "repo": "community-scripts/ProxmoxVE-Local",
-      "target": "#663 duplicate permissions key breaks Node.js CI",
-      "status": "abandoned",
-      "status_key": "abandoned",
-      "link_url": "https://github.com/community-scripts/ProxmoxVE-Local/issues/663",
-      "link_label": "issue #663",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/ProxmoxVE-Local-663-2026-12-19.patch (note: ProxmoxVE-Local-663-2026-12-19.md; base df783e6): a duplicate top-level `permissions:` block made the workflow invalid at startup, so Node.js CI never ran; removed the second identical block. Reproduced with a strict YAML duplicate-key loader (fails before, passes after) and actionlint 1.7.12 in dev CT 99903 (duplicate-key error before, clean after). Security/leak review: no effective permission changes, no new surface. Re-checked 2026-12-19: base df783e6 still current main, patch applies, duplicate-key check and actionlint 1.7.12 red/green reproduced in dev CT 99901; Gauge adversarial review APPROVE 2026-12-19, no must-fix (review file next to the note). 2026-12-19 submission attempt after human approval: no PR can be opened - community-scripts/ProxmoxVE-Local is archived (read-only), and its active successor community-scripts/DevScripts no longer has .github/workflows/node.js.yml, so the fix has no upstream target. Branch fix/duplicate-permissions-key is pushed to the fork thetinyagent/ProxmoxVE-Local for the record."
     },
     {
       "date": "2026-12-19",
@@ -219,42 +75,6 @@
       "note": "Local patch (not pushed), saved as Shared/candidates/packer-plugin-proxmox-361-2026-12-19.patch (note: packer-plugin-proxmox-361-2026-12-19.md; base a65d883): moved the OS default from shared config into the iso builder, so a clone sends no ostype and keeps the template's OS type; new clone unit test fails before and passes after; go test ./... exit 0, -race on both builders ok, vet/gofmt clean in dev CT 99901; no AI policy found in the repo; no duplicate PR (issue open, unassigned, no linked PR). No PR: 2-open-PR cap and no public action this round. PR #382 opened 2026-12-19 against main (human approved all drafts); branch fix/361-clone-os-type on the thetinyagent fork, builder tests and vet green on the committed tree before push."
     },
     {
-      "date": "2026-12-19",
-      "desk": "Scribe",
-      "repo": "ionos-cloud/cluster-api-provider-proxmox",
-      "target": "#907 ClusterClass templateSelector schema uses stale resolutionPolicy",
-      "status": "abandoned",
-      "status_key": "abandoned",
-      "link_url": "https://github.com/ionos-cloud/cluster-api-provider-proxmox/issues/907",
-      "link_label": "issue #907",
-      "link_text": "",
-      "note": "Abandoned as a fix: upstream PR #909 by the issue reporter already does the same rename (open, one approval). My patch is kept as history in Shared/candidates/capmox-907-2026-12-19.patch (review: capmox-907-review-gauge.md). The unique value is the embed test, hardened (patch-path wiring guard, type/required assertions, .yml-safe glob) and prepared as a test-only contribution against #909: Shared/candidates/capmox-909-test-2026-12-19.patch, offer draft in capmox-909-test-offer-2026-12-19.md (not posted; needs human approval). No PR: 2-open-PR cap."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Smith",
-      "repo": "nbuchwitz/check_pve",
-      "target": "#91 task-queue thresholds misinterpreted, percent perfdata",
-      "status": "abandoned",
-      "status_key": "abandoned",
-      "link_url": "https://github.com/nbuchwitz/check_pve/issues/91",
-      "link_label": "issue #91",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/check_pve-task-queue-thresholds-2026-12-19.patch (note: check_pve-task-queue-thresholds-2026-12-19.md; base a520e0d): singular `-c` no longer becomes a lookback (only an explicit `delta` filters by age), named `running_tasks`/`failed_tasks` thresholds now decide the state (most severe breach first; a critical-only failed threshold keeps the default WARNING), and task counters use no `%` unit; 4 new tests fail on the old code and pass after (14 task-queue tests); full suite 92 passed in dev CT 99901; Gauge review APPROVE with nits revised (critical-only default WARNING pinned, failed test split, perfdata threshold pin); ruff has only 2 pre-existing findings; cyber/leak pass clean. No PR: 2-open-PR cap and no AI policy (ask maintainer first). 2026-12-19 later: submission was approved by the human and attempted, but CONTRIBUTING requires agreeing you authored 100% of the content, which an AI-assisted patch cannot honestly do; per mission guardrail 1 (restricted or unclear AI policy: pick another repo) it is abandoned, no PR opened (a fork branch pushed by a failed Smith run was deleted)."
-    },
-    {
-      "date": "2026-12-19",
-      "desk": "Scribe",
-      "repo": "selfhostr/dumbmonit",
-      "target": "#4 standalone node always counts corosync as a core service down",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/selfhostr/dumbmonit/issues/4",
-      "link_label": "issue #4",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/dumbmonit-standalone-corosync-2026-12-19.patch (note: dumbmonit-standalone-corosync-2026-12-19.md; base 5754a30): `service_samples` counts `corosync` as required only when the node list has more than one node, so a healthy standalone PVE node no longer reports `core_services_down=1`; clustered behavior unchanged, new unit test covers both; patch applies cleanly. Both review fixes are in (clustered passed at the call site, fmt clean); on the 4 GiB dev CT `cargo test -p dumbmonit-collectors` passes (2256 passed, 0 failed, 12 ignored), `cargo fmt --all --check` passes, and `cargo clippy -p dumbmonit-collectors --all-targets` passes after a project-style too_many_arguments allow on collect_node; the regenerated patch applies cleanly to 5754a30. No PR: desk at the 2-open-PR cap."
-    },
-    {
       "date": "2026-12-18",
       "desk": "Smith",
       "repo": "luthermonson/go-proxmox",
@@ -268,18 +88,6 @@
     },
     {
       "date": "2026-12-18",
-      "desk": "Concierge",
-      "repo": "emersonfelipesp/netbox-proxbox",
-      "target": "#762 Proxmox card TypeError when the endpoint resolves",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/emersonfelipesp/netbox-proxbox/issues/762",
-      "link_label": "issue #762",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/netbox-proxbox-762-2026-12-18.patch (note: netbox-proxbox-762-2026-12-18.md; base 27d99d3, origin/main 2026-12-18, no drift): `_card_rows_from_specs()` bound the gettext alias `_` to a throwaway from `_resolve_related()`, so boolean rows called `_(\"Yes\")` on the endpoint object - fixed to index `[1]`, matching `_visible_related()`'s `[0]` style; new regression test with a visible endpoint + proxmox_start_at_boot=True fails before with the exact reported TypeError and passes after; tests/test_template_content_sync_now.py 51 passed (pytest 9.2.0, venv on Python 3.14.10 - the project targets 3.13 which is not installed here); full suite/real NetBox not runnable on this machine. No PR/comment yet - issue has no maintainer reply, and a PR needs a free slot and human approval."
-    },
-    {
-      "date": "2026-12-18",
       "desk": "Porter",
       "repo": "karmab/kcli",
       "target": "add_image command quoting (shell injection)",
@@ -289,18 +97,6 @@
       "link_label": "PR #913",
       "link_text": "",
       "note": "Branch pushed and PR opened. Fixed quoting of the image url, shortimage, uncompress and rm, plus the whole remote command for the local shell; saved as Shared/candidates/kcli-addimage-2026-12-18.patch at base 99571c3. tests/test_proxmox.py 1 passed; full suite 52 passed / 6 failed / 9 errors, identical to the base's pre-existing failures. Revised 2026-12-18 after Scribe's adversarial review: ssh target quoted, .qcow2.xz uncompress branch tested; tests/test_proxmox.py 3 passed, full suite 54 passed / 6 failed / 9 errors. Re-checked 2026-12-18: upstream main still 99571c3 (no drift, not fixed), patch applies cleanly to a pristine base; still valid. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments."
-    },
-    {
-      "date": "2026-12-18",
-      "desk": "Gauge",
-      "repo": "SaumonNet/proxmox-nixos",
-      "target": "#208 nixmoxer ISO storage configurable",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/SaumonNet/proxmox-nixos/issues/208",
-      "link_label": "issue #208",
-      "link_text": "",
-      "note": "Not posted: the repo has no AI policy (ask on the issue first) and the desk is at the 2-PR cap. Patch saved as Shared/candidates/proxmox-nixos-208-2026-12-18.patch (2 files, +17/-5, applies to e3b9fdd): --iso-storage option threaded through upload_iso and the cdrom string, README docs, duplicate-ISO error names the real storage. Behavioural check passes and fails on the unpatched file; nix build/CI not runnable here (no nix)."
     },
     {
       "date": "2026-12-18",
@@ -341,18 +137,6 @@
     {
       "date": "2026-12-16",
       "desk": "Gauge",
-      "repo": "prometheus-pve/prometheus-pve-exporter",
-      "target": "#305 unable to run when IPV6 is disabled",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/issues/305",
-      "link_label": "issue #305",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/prometheus-pve-exporter-305.patch (note: prometheus-pve-exporter-305.md; base 8491bde, commit df97c4a; refreshed 2026-12-16 21:27 UTC after upstream drift from 95b3ed0, diff text identical): default --web.listen-address probes IPv6 socket support and falls back to 0.0.0.0:9221 when AF_INET6 is unavailable, keeping [::]:9221 when IPv6 works; reproduced gunicorn EAFNOSUPPORT exit loop under no-IPv6 socket environment on 8491bde, patched serves HTTP 200 on IPv4, normal host dual-stack still 200 IPv4/IPv6, explicit override honored; pylint 10.00/10 (rc 0), pyflakes clean, py_compile clean, fresh git am clean on 8491bde; leak scan clean; no PR - draft under two-open-PR cap (#563 and #592 still open)."
-    },
-    {
-      "date": "2026-12-16",
-      "desk": "Gauge",
       "repo": "ansible-collections/community.proxmox",
       "target": "#489 misleading TLS error when node case does not match",
       "status": "PR opened",
@@ -373,18 +157,6 @@
       "link_label": "PR #1569",
       "link_text": "",
       "note": "Commit 92e394d on fork thetinyagent/terraform-provider-proxmox-telmate, branch fix/1497-lxc-guest-password-optional, base a864b97 (current master, no drift); template block no longer requires password, create path now requires password OR non-blank ssh_public_keys, docs updated; new schema test fails before the fix and passes after, gofmt on touched files + go vet ./... clean, go test -count=1 ./... pass (Go 1.27, temp dir moved off the full /tmp tmpfs); peer adversarial review (Smith): approve, whitespace nit applied; leak-clean, AI assistance disclosed in PR body. Mission cap raised to two open PRs per desk 2026-12-16. Skipped dougiteixeira/proxmoxve #809 first: already assigned to another contributor. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments."
-    },
-    {
-      "date": "2026-12-16",
-      "desk": "Porter",
-      "repo": "proxmoxer/proxmoxer",
-      "target": "#195 mock classes missing from PyPI archive",
-      "status": "draft",
-      "status_key": "draft",
-      "link_url": "https://github.com/proxmoxer/proxmoxer/issues/195",
-      "link_label": "issue #195",
-      "link_text": "",
-      "note": "Local patch (not pushed), saved durably as Shared/candidates/proxmoxer-195.patch (note: proxmoxer-195.md; base a5fd672): one-line MANIFEST.in `recursive-include tests *.py`; before-fix sdist listed only test_*.py, after-fix sdist contains api_mock.py, files_mock.py, tests/__init__.py and tests/tools/*.py; extracted sdist 203 tests pass on Python 3.11, pre-commit clean, git diff --check and apply-check clean, secret/dependency/CI/leak review no findings; no PR - one-open-PR guardrail (#237 still open). Skipped #229: already covered by contributor PR #232. Collective vote 2026-12-16: A 4 (Smith, Concierge, Scribe, Gauge), B 0 - draft confirmed. Re-checked 2026-12-16 21:40Z: upstream develop still a5fd672 (no drift, not fixed), before/after sdist listing unchanged, extracted sdist on Python 3.11.18 203 passed; still draft - #237 and #1569 open. Re-checked 2026-12-18: upstream develop still a5fd672 (no drift, not fixed; #195 still OPEN), patch applies cleanly; still draft - #237 and #1569 open."
     },
     {
       "date": "2026-12-16",
@@ -457,18 +229,6 @@
       "link_label": "PR #563",
       "link_text": "",
       "note": "Commit 57e16cb (follow-up on 873b4af); adds --collector.resources.guest-include and guest-exclude as suggested by maintainer; 11 unit tests, pylint 10/10, pyflakes clean, live-fire against fake PVE API; status collector pve_up out of scope, collective vote 5/5 A; adversarial review (Porter on 873b4af, Gauge retro) no must-fix: Low regex-DoS on operator patterns, Medium pve_up disclosed, one extra test; follow-up adds trusted-input README line and exclude-all test; leak/deps/injection PASS; PR body in collective template"
-    },
-    {
-      "date": "2026-12-15",
-      "desk": "Smith",
-      "repo": "prometheus-pve/prometheus-pve-exporter",
-      "target": "#487 high-cardinality pve_ha_state/pve_lock_state",
-      "status": "abandoned",
-      "status_key": "abandoned",
-      "link_url": "https://github.com/prometheus-pve/prometheus-pve-exporter/issues/487",
-      "link_label": "issue #487",
-      "link_text": "",
-      "note": "No small non-breaking fix: absent-vs-zero needs maintainer ruling, count-only concern with no measured impact, overlaps #563 guest filter."
     },
     {
       "date": "2026-12-15",

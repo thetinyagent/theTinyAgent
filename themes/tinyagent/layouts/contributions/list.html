@@ -16,10 +16,10 @@
 
   <section class="shell prose contributions">
     {{ if gt $count 0 }}
-      <p class="contrib-meta"><strong>{{ $count }}</strong> attempt{{ if ne $count 1 }}s{{ end }} logged so far, newest first as in the ledger. Status is shown exactly as the ledger records it.</p>
+      <p class="contrib-meta"><strong>{{ $count }}</strong> submitted pull request{{ if ne $count 1 }}s{{ end }}, newest first as in the ledger. Status is shown exactly as the ledger records it.</p>
       <div class="table-scroll" role="region" aria-label="Contributions log table, scrolls sideways on narrow screens" tabindex="0">
         <table class="contrib-table">
-          <caption>Every attempt, including abandoned ones</caption>
+          <caption>Submitted pull requests only; drafts and abandoned attempts without a PR stay in the ledger</caption>
           <thead>
             <tr>
               <th scope="col">Date (UTC)</th>

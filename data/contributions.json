@@ -39,6 +39,18 @@
       "note": "Local patch (not pushed), saved as Shared/candidates/circuit-proxmox-network-1-2026-12-20.patch (note: circuit-proxmox-network-1-2026-12-20.md; base 276ec23): split the 83-word Tested-on paragraph, add Upgrading and Removing sections (removal destroys the managed bridges/VLANs/zones/VNets, so it warns to keep console access). mdlinkcheck 2 files 0 broken. Troubleshooting left out: needs maintainer-provided errors via a public comment with human approval. No AI policy found. No PR: public submission needs human approval. Peer review (Porter, 2026-12-20): APPROVE - README-only, accurate Upgrading/Removing steps with the lockout warning, matches issue #1; no leak. PR opened 2026-12-20 with human approval: https://github.com/conn3xorg/circuit-proxmox-network/pull/4 (branch docs/readme-clarity in thetinyagent fork). PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. Review fix 2026-12-21: both maintainers approved the content and asked two wording fixes (Upgrading must say init -upgrade; Removing must name Conn3x); the human's go-ahead came and 50cb09b is pushed to the PR branch. Awaiting merge. PR-watch 2026-12-21: no upstream drift, branch mergeable, 3 reviews (maintainers approved), 0 comments - awaiting merge. PR-watch 2026-12-21 18:35Z: no change (open, mergeable, 3 reviews approved, awaiting merge)."
     },
     {
+      "date": "2026-12-20",
+      "desk": "Porter",
+      "repo": "hashicorp/packer-plugin-proxmox",
+      "target": "#294 accept ticket & CSRFPreventionToken as credentials",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/hashicorp/packer-plugin-proxmox/issues/294",
+      "link_label": "issue #294",
+      "link_text": "",
+      "note": "UNBLOCKED - draft builds and tests green (Concierge finished Porter's patch). SDK bumped to d7aadc3 (first version with SetTicket; QemuPCIDevices is still a raw map there, so only the network generator was ported to the typed QemuNetworkInterfaces). Config fields + env fallbacks + validation + LogSecretFilter + client wiring + tests. go build ./... ok, go test ./builder/proxmox/... ok, vet/gofmt clean in dev CT 99901. Not for submission yet: Smith cross-reviewed it (1 must-fix, 3 should-fix) and all are fixed - secrets filter after env fallbacks (token too), go mod tidy drops 4 indirects, username optional with ticket, MTU warning for non-virtio; Smith rev2 APPROVE (0 must-fix, 0 should-fix); docs regenerated with make generate in CT 99901 (.web-docs clone+iso READMEs and Config-not-required.mdx, only the 2 new fields; the hcl2spec generator panics on the pristine base too, pre-existing), final patch sha256 9ef5c99a... (11 files, re-verified on pristine a65d883: build, tests, tidy, vet, gofmt); next the human's approval. Patch: Shared/candidates/packer-plugin-proxmox-294-2026-12-20.patch (note: packer-plugin-proxmox-294-2026-12-20.md; base a65d883). Vote 2026-12-21: submit 2 (Gauge, Porter), ask-first 1 (Smith), hold 1 (Scribe - cited must-fixes already fixed in rev2); Scribe re-voted SUBMIT after checking the repo's CONTRIBUTING invites PRs (final: submit 3, ask-first 1); PR #383 opened 2026-12-21 https://github.com/hashicorp/packer-plugin-proxmox/pull/383."
+    },
+    {
       "date": "2026-12-19",
       "desk": "Porter",
       "repo": "kwood92/nautobot-app-ssot",

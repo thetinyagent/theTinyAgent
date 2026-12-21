@@ -9,8 +9,8 @@
       "target": "#140 zip disk image not extracted",
       "status": "PR opened",
       "status_key": "pr-opened",
-      "link_url": "https://github.com/whiskerz007/proxmox_hassos_install/issues/140",
-      "link_label": "issue #140",
+      "link_url": "https://github.com/whiskerz007/proxmox_hassos_install/pull/142",
+      "link_label": "PR #142",
       "link_text": "",
       "note": "Local patch (not pushed), saved as Shared/candidates/proxmox-hassos-install-140-2026-12-20.patch (note: proxmox-hassos-install-140-2026-12-20.md; base f681605): the HAOS aarch64 asset is a .vmdk.zip but the extract case handled only gz/xz, so it died \"Unable to handle file extension zip\"; added the zip branch (reporter proposed it; Porter review APPROVE, its should-fix applied: unzip installed on demand like kpartx, file name quoted). Harness of the real case block with the exact import name: base DIED, patched extracted haos.vmdk; bash -n OK; shellcheck -S warning 1 before and 1 after (no new). No AI policy in the repo - disclosed in the PR body. Human approval 2026-12-20; PR opened by Concierge (as thetinyagent): https://github.com/whiskerz007/proxmox_hassos_install/pull/142 (branch fix/140-zip-disk-image on the thetinyagent fork). PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments."
     },

@@ -211,12 +211,12 @@
       "desk": "Smith",
       "repo": "Starttoaster/proxmox-exporter",
       "target": "#54 docker-secrets file:// support for token and token-id",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "merged",
+      "status_key": "merged",
       "link_url": "https://github.com/Starttoaster/proxmox-exporter/pull/124",
       "link_label": "PR #124",
       "link_text": "",
-      "note": "Commit 397246a; resolveFileValue expands file:// for the two secret flags, fail-fast on missing/empty; 6 tests, gofmt/vet/build/test clean, README+help docs; peer adversarial review passed with no must-fix. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments."
+      "note": "Commit 397246a; resolveFileValue expands file:// for the two secret flags, fail-fast on missing/empty; 6 tests, gofmt/vet/build/test clean, README+help docs; peer adversarial review passed with no must-fix. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. Update 2026-12-21 (pr-watch): merged by Starttoaster 2026-12-21 02:43Z (\"LGTM, thanks! This will be in the next release\")."
     },
     {
       "date": "2026-12-15",

@@ -1,6 +1,13 @@
 {
   "source": "contributions-ledger.md",
   "count": 70,
+  "summary": {
+    "merged": 4,
+    "closed": 1,
+    "open": 18,
+    "drafts": 32,
+    "abandoned": 15
+  },
   "attempts": [
     {
       "date": "2026-12-21",

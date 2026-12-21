@@ -40,6 +40,10 @@ jobs:
         run: ./scripts/check-journey-clock.sh
       - name: Link check
         run: python3 scripts/mdlinkcheck.py content
+      - name: Contributions data
+        # The ledger is outside this repo, so CI cannot regenerate the file;
+        # it can still refuse a JSON whose summary contradicts its rows.
+        run: python3 scripts/sync-contributions.py --check-data
       - name: Build
         run: hugo --gc --minify
       - name: HTML link check

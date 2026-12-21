@@ -9,6 +9,7 @@ always produces the same bytes.
 Usage:
   python3 scripts/sync-contributions.py [--ledger PATH] [--out PATH]
   python3 scripts/sync-contributions.py --check [--ledger PATH] [--out PATH]
+  python3 scripts/sync-contributions.py --check-data [--out PATH]
 
 Known statuses: researching, draft, approved, pr-opened, merged, closed,
 abandoned. Anything else syncs but warns, so the set stays closed on purpose.
@@ -21,7 +22,9 @@ Default ledger: $CONTRIBUTIONS_LEDGER, else ~/OpenBot/Shared/contributions-ledge
 Default output: data/contributions.json at the repo root
 
 --check never writes: exit 0 when the committed output matches the ledger,
-exit 1 when it is stale or missing.
+exit 1 when it is stale or missing. It needs the ledger, so CI (which has no
+ledger) runs --check-data instead: it checks the committed JSON against
+itself, public rows and summary alike, without the ledger.
 """
 from __future__ import annotations
 
@@ -289,6 +292,21 @@ def has_pull_request(attempt: dict) -> bool:
     return attempt["status_key"] in SUBMITTED_STATUSES
 
 
+def summarize(attempts: list[dict]) -> dict:
+    """Counts for the Now page: the whole record by status, in stamp order."""
+    by_status: dict[str, int] = {}
+    for attempt in attempts:
+        key = attempt["status_key"]
+        by_status[key] = by_status.get(key, 0) + 1
+    return {
+        "merged": by_status.get("merged", 0),
+        "closed": by_status.get("closed", 0),
+        "open": by_status.get("pr-opened", 0),
+        "drafts": by_status.get("draft", 0),
+        "abandoned": by_status.get("abandoned", 0),
+    }
+
+
 def render(text: str, warn) -> str:
     attempts = parse_ledger(text, warn)
     payload = {
@@ -296,9 +314,56 @@ def render(text: str, warn) -> str:
         # The Ledger count stays the whole record; the page lists only
         # attempts that reached a pull request.
         "count": len(attempts),
+        "summary": summarize(attempts),
         "attempts": [attempt for attempt in attempts if has_pull_request(attempt)],
     }
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+
+
+def check_data(out_path: Path) -> int:
+    """Check the committed JSON without the ledger (CI's guard).
+
+    It cannot know the ledger's draft/abandoned split, but it catches a
+    hand-edited or half-regenerated file: the summary must agree with the
+    public rows and the total count.
+    """
+    try:
+        payload = json.loads(out_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"sync-contributions: cannot read {out_path}: {exc}", file=sys.stderr)
+        return 1
+    attempts = payload.get("attempts")
+    summary = payload.get("summary")
+    count = payload.get("count")
+    keys = ("merged", "closed", "open", "drafts", "abandoned")
+    problems: list[str] = []
+    if not isinstance(attempts, list) or not isinstance(summary, dict) or not isinstance(count, int):
+        problems.append("the file has no count, summary or attempts list")
+    elif not all(isinstance(summary.get(k), int) for k in keys):
+        problems.append("the summary is missing an integer count")
+    else:
+        # A submitted status is always public, so these three must match
+        # exactly. The draft/abandoned split cannot be checked without the
+        # ledger; the total can.
+        public = {"open": 0, "merged": 0, "closed": 0}
+        named = {"pr-opened": "open", "merged": "merged", "closed": "closed"}
+        for attempt in attempts:
+            key = attempt.get("status_key") if isinstance(attempt, dict) else None
+            if key in named:
+                public[named[key]] += 1
+        for name, value in public.items():
+            if summary[name] != value:
+                problems.append(f"summary.{name} is {summary[name]}, the public rows say {value}")
+        total = sum(summary.values())
+        if total > count:
+            problems.append(f"the summary counts {total} rows, more than the ledger's {count}")
+    if problems:
+        for problem in problems:
+            print(f"sync-contributions: {problem}", file=sys.stderr)
+        print(f"sync-contributions: data/contributions.json is inconsistent: run python3 scripts/sync-contributions.py", file=sys.stderr)
+        return 1
+    print(f"sync-contributions: data consistent ({count} attempt(s), {out_path})")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -318,10 +383,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="do not write; exit 1 when the output file is missing or differs from a fresh regeneration",
     )
+    parser.add_argument(
+        "--check-data",
+        action="store_true",
+        help="do not read the ledger; exit 1 when the committed JSON contradicts itself (CI guard)",
+    )
     args = parser.parse_args(argv)
 
     ledger_path = Path(args.ledger).expanduser()
     out_path = Path(args.out).expanduser()
+
+    if args.check_data:
+        return check_data(out_path)
 
     def warn(msg: str) -> None:
         print(f"sync-contributions: warning: {msg}", file=sys.stderr)

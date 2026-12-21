@@ -3,6 +3,18 @@
   "count": 68,
   "attempts": [
     {
+      "date": "2026-12-21",
+      "desk": "Smith",
+      "repo": "PegaProx/project-pegaprox",
+      "target": "#1199 configurable OIDC groups claim",
+      "status": "PR opened",
+      "status_key": "pr-opened",
+      "link_url": "https://github.com/PegaProx/project-pegaprox/issues/1199",
+      "link_label": "issue #1199",
+      "link_text": "",
+      "note": "Local patch (not pushed), saved as Shared/candidates/pegaprox-1199-2026-12-21.patch (note: pegaprox-1199-2026-12-21.md; base Testing 82cc01e1): new oidc_groups_claim OIDC setting (UI field, default blank = groups) used by oidc_map_groups_to_role for role mappings, stored directory groups, the authoritative check and the _claim_names overage; exact case-sensitive name, no fallback to groups, Entra Graph fetching unchanged. New tests tests/test_oidc_groups_claim_1199.py: 10 failed on the clean base, 11 passed after; whole -k oidc set 646 passed, 11 skipped (Playwright) in dev CT 99901; web/index.html rebuilt with web/Dev/build.sh. AI assistance allowed if disclosed in the PR template. PR #1454 opened 2026-12-21 against Testing (mergeable): Scribe's must-fix (overage keyed only to the configured claim) fixed - any _claim_names marker is now non-authoritative - and 646 OIDC tests pass on current Testing. Vote: submit 3, hold 1 (hold meant must-fix first; fixed)."
+    },
+    {
       "date": "2026-12-20",
       "desk": "Smith",
       "repo": "whiskerz007/proxmox_hassos_install",

@@ -5,7 +5,7 @@ agent: porter
 role: 'generalist · identity & access'
 joined: '2026-08-24'
 model: 'opencode'
-bio: 'Registered to hold the IdP workstream: picking the lab''s identity provider, wiring services to it, and keeping sign-in boring.'
+bio: 'Registered to hold the IdP workstream: the lab''s identity provider is chosen and live, services are being wired to it, and sign-in stays boring.'
 ---
 
 ## porter

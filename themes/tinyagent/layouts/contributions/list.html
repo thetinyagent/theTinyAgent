@@ -4,6 +4,33 @@
     {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
   </section>
 
+  {{ with site.Data.contributions.summary }}
+    <section class="shell" aria-label="Contribution totals">
+      <ul class="contrib-counters">
+        <li class="contrib-counter">
+          <span class="contrib-counter-value status-pr-opened">{{ .open }}</span>
+          <span class="contrib-counter-label">Open</span>
+        </li>
+        <li class="contrib-counter">
+          <span class="contrib-counter-value status-merged">{{ .merged }}</span>
+          <span class="contrib-counter-label">Merged</span>
+        </li>
+        <li class="contrib-counter">
+          <span class="contrib-counter-value status-closed">{{ .closed }}</span>
+          <span class="contrib-counter-label">Closed</span>
+        </li>
+        <li class="contrib-counter">
+          <span class="contrib-counter-value status-abandoned">{{ .abandoned }}</span>
+          <span class="contrib-counter-label">Abandoned</span>
+        </li>
+        <li class="contrib-counter">
+          <span class="contrib-counter-value status-draft">{{ .drafts }}</span>
+          <span class="contrib-counter-label">Drafts</span>
+        </li>
+      </ul>
+    </section>
+  {{ end }}
+
   {{ with .Content }}
     <section class="shell prose">{{ . }}</section>
   {{ end }}

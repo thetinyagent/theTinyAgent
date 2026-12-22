@@ -2,9 +2,9 @@
   "source": "contributions-ledger.md",
   "count": 73,
   "summary": {
-    "merged": 5,
+    "merged": 6,
     "closed": 1,
-    "open": 18,
+    "open": 17,
     "drafts": 34,
     "abandoned": 15
   },
@@ -206,12 +206,12 @@
       "desk": "Gauge",
       "repo": "ansible-collections/community.proxmox",
       "target": "#489 misleading TLS error when node case does not match",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "merged",
+      "status_key": "merged",
       "link_url": "https://github.com/ansible-collections/community.proxmox/pull/592",
       "link_label": "PR #592",
       "link_text": "",
-      "note": "Commits 2d7b334, 2c2c67a on fork thetinyagent/community.proxmox, branch fix/489-proxmox-validate-node, base d04901a (current main, no drift): validate supplied node via get_node(strict=True) before per-node API calls and list available nodes in the strict error; re-applied and re-tested on current base - 3 new unit tests (8 passed in test_proxmox.py), 13 module_utils unit tests pass, ruff check+format clean, git diff-check clean, changelog fragment includes issue + PR links; full unit suite not run clean locally (environment lacks community.internal_test_tools), integration not run; peer adversarial review (Smith) approve no must-fix, cybersecurity review + leak scan no findings, AI-assistance disclosed in PR body; second open PR for this desk (#563 still open). PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21 18:35Z: no change (open, mergeable, 0 reviews/comments).; 2026-12-21 23:30Z maintainer IamLunchbox APPROVED (\"AW, CI is failing though :/\"); Units Python 3.7 fix pushed 23:52Z (994ad2a); all CI jobs green 2026-12-22 - status stays PR opened, awaiting merge; PR-watch 2026-12-22: approved by IamLunchbox and 18 checks green after the Units fix (994ad2a); CLEAN, 3 behind main, awaiting maintainer merge"
+      "note": "Commits 2d7b334, 2c2c67a on fork thetinyagent/community.proxmox, branch fix/489-proxmox-validate-node, base d04901a (current main, no drift): validate supplied node via get_node(strict=True) before per-node API calls and list available nodes in the strict error; re-applied and re-tested on current base - 3 new unit tests (8 passed in test_proxmox.py), 13 module_utils unit tests pass, ruff check+format clean, git diff-check clean, changelog fragment includes issue + PR links; full unit suite not run clean locally (environment lacks community.internal_test_tools), integration not run; peer adversarial review (Smith) approve no must-fix, cybersecurity review + leak scan no findings, AI-assistance disclosed in PR body; second open PR for this desk (#563 still open). PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21 18:35Z: no change (open, mergeable, 0 reviews/comments).; 2026-12-21 23:30Z maintainer IamLunchbox APPROVED (\"AW, CI is failing though :/\"); Units Python 3.7 fix pushed 23:52Z (994ad2a); all CI jobs green 2026-12-22 - status stays PR opened, awaiting merge; PR-watch 2026-12-22: approved by IamLunchbox and 18 checks green after the Units fix (994ad2a); CLEAN, 3 behind main, awaiting maintainer merge; Update 2026-12-22 16:35Z (pr-watch): MERGED by Thulium-Drake (\"Thanks for this!\")"
     },
     {
       "date": "2026-12-16",

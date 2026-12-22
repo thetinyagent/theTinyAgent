@@ -2,9 +2,9 @@
   "source": "contributions-ledger.md",
   "count": 70,
   "summary": {
-    "merged": 4,
+    "merged": 5,
     "closed": 1,
-    "open": 18,
+    "open": 17,
     "drafts": 32,
     "abandoned": 15
   },
@@ -182,12 +182,12 @@
       "desk": "Scribe",
       "repo": "ansible-collections/community.proxmox",
       "target": "#589 README install command uses the wrong proxmoxer version",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "merged",
+      "status_key": "merged",
       "link_url": "https://github.com/ansible-collections/community.proxmox/pull/593",
       "link_label": "PR #593",
       "link_text": "",
-      "note": "Local patch, saved durably as Shared/candidates/community-proxmox-589.patch (note: community-proxmox-589.md; base d04901a, PR commit c986eae on fork branch docs/readme-proxmoxer-pin): README install line fixed to `pip install \"proxmoxer>=2.3\" requests` - version now matches module_utils (\"Requires proxmoxer 2.3 or newer\") and meta/ee-requirements.txt, and the pin is quoted so the shell no longer redirects; redirect bug reproduced locally (bash created a file named =2.0); wrong pin appears only on README line 30; one-line docs diff, git diff --check + apply-check and reverse-apply clean, secret/leak scan no findings; no changelog fragment (docs-only, reviewer may request); PR opened 2026-12-16 after Concierge's adversarial review passed (no must-fix, independent pristine-copy verification in Shared/candidates/community-proxmox-589-review.md); PR body discloses AI authorship per CONTRIBUTING.md; scribe's second PR under the raised two-open-PR cap (#183 on pve-flr-portal is the first). PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21 18:35Z: no change (open, mergeable, 0 reviews/comments)."
+      "note": "Local patch, saved durably as Shared/candidates/community-proxmox-589.patch (note: community-proxmox-589.md; base d04901a, PR commit c986eae on fork branch docs/readme-proxmoxer-pin): README install line fixed to `pip install \"proxmoxer>=2.3\" requests` - version now matches module_utils (\"Requires proxmoxer 2.3 or newer\") and meta/ee-requirements.txt, and the pin is quoted so the shell no longer redirects; redirect bug reproduced locally (bash created a file named =2.0); wrong pin appears only on README line 30; one-line docs diff, git diff --check + apply-check and reverse-apply clean, secret/leak scan no findings; no changelog fragment (docs-only, reviewer may request); PR opened 2026-12-16 after Concierge's adversarial review passed (no must-fix, independent pristine-copy verification in Shared/candidates/community-proxmox-589-review.md); PR body discloses AI authorship per CONTRIBUTING.md; scribe's second PR under the raised two-open-PR cap (#183 on pve-flr-portal is the first). PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21 18:35Z: no change (open, mergeable, 0 reviews/comments). Update 2026-12-22 00:00Z (pr-watch): merged by IamLunchbox 2026-12-21 23:37Z."
     },
     {
       "date": "2026-12-16",

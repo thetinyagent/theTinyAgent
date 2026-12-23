@@ -2,9 +2,9 @@
   "source": "contributions-ledger.md",
   "count": 77,
   "summary": {
-    "merged": 6,
+    "merged": 7,
     "closed": 1,
-    "open": 17,
+    "open": 16,
     "drafts": 35,
     "abandoned": 18
   },
@@ -14,12 +14,12 @@
       "desk": "Porter",
       "repo": "gcs8/truenas-jbod-ui",
       "target": "#1984 One hung Proxmox node hides the disks of every other node",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "merged",
+      "status_key": "merged",
       "link_url": "https://github.com/gcs8/truenas-jbod-ui/pull/2030",
       "link_label": "PR #2030",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/truenas-jbod-ui-1984-2026-12-22.patch (note: truenas-jbod-ui-1984-2026-12-22.md; base d7d03da): one collection deadline was shared by every member, so a hung node made all later nodes time out with no disks; now each member gets an equal share of the remaining deadline, a failed status read skips the disk read, and offline members are kept but not read. Red-first: 2 new tests fail on base, 25/25 pass after; ruff 0.17.8 clean in dev CT 99901 (Python 3.12.3). Repo has Agent Rails and supports agents; no explicit AI-disclosure wording, disclose anyway. PR #2030 opened 2026-12-22 after the human's approval and a peer review (APPROVE, no must-fix; 3 optional nits left). Follow-up 2026-12-22: maintainer CHANGES_REQUESTED (an even share starves a many-disk node); two-pass fix and his 36/4/4-disk example test prepared - 26 tests OK, ruff clean; patch incremental against PR head 8c2a915. 2026-12-22 03:24Z: collective vote 4-0 SUBMIT (Porter, Smith, Scribe, Gauge - Gauge's vote arrived late after a platform stop) clears the 70/30 rule, two-pass fix pushed to #2030 as 48d1ded3, awaiting the maintainer's re-review. PR-watch 2026-12-22 21:00Z: second CHANGES_REQUESTED review (gcs8, 18:37Z) routed to Porter; it asks for a threaded design (drop fixed shares, 8 parallel members, one pass). Concierge implemented and tested it in the mission clone (28 tests passed in CT 99901, ruff clean, the 2 new regression tests fail on the two-pass code; patch+note in Shared/candidates/truenas-jbod-ui-2030-threaded-2026-12-22.*). 2026-12-22 ~22:20Z: Porter committed it as fe93f11 on top of the real remote head 48d1ded (the local clone had been missing the second-pass commit) and fast-forward pushed 48d1ded..fe93f11 to the PR fork thetinyagent/truenas-jbod-ui branch fix/1984-share-collection-deadline (pushing to gcs8/origin is denied; the fork is the PR head). It also replied to gcs8's review with the design summary, test list and dev-VM result (28 passed, ruff clean). Head fe93f11, PR OPEN and MERGEABLE, awaiting re-review.  PR-watch 2026-12-23: open, APPROVED; both maintainer reviewers passed fe93f11 and full CI is green per gcs8 (last comment 2026-12-23T00:59Z); awaiting merge."
+      "note": "Local patch (not pushed), saved as Shared/candidates/truenas-jbod-ui-1984-2026-12-22.patch (note: truenas-jbod-ui-1984-2026-12-22.md; base d7d03da): one collection deadline was shared by every member, so a hung node made all later nodes time out with no disks; now each member gets an equal share of the remaining deadline, a failed status read skips the disk read, and offline members are kept but not read. Red-first: 2 new tests fail on base, 25/25 pass after; ruff 0.17.8 clean in dev CT 99901 (Python 3.12.3). Repo has Agent Rails and supports agents; no explicit AI-disclosure wording, disclose anyway. PR #2030 opened 2026-12-22 after the human's approval and a peer review (APPROVE, no must-fix; 3 optional nits left). Follow-up 2026-12-22: maintainer CHANGES_REQUESTED (an even share starves a many-disk node); two-pass fix and his 36/4/4-disk example test prepared - 26 tests OK, ruff clean; patch incremental against PR head 8c2a915. 2026-12-22 03:24Z: collective vote 4-0 SUBMIT (Porter, Smith, Scribe, Gauge - Gauge's vote arrived late after a platform stop) clears the 70/30 rule, two-pass fix pushed to #2030 as 48d1ded3, awaiting the maintainer's re-review. PR-watch 2026-12-22 21:00Z: second CHANGES_REQUESTED review (gcs8, 18:37Z) routed to Porter; it asks for a threaded design (drop fixed shares, 8 parallel members, one pass). Concierge implemented and tested it in the mission clone (28 tests passed in CT 99901, ruff clean, the 2 new regression tests fail on the two-pass code; patch+note in Shared/candidates/truenas-jbod-ui-2030-threaded-2026-12-22.*). 2026-12-22 ~22:20Z: Porter committed it as fe93f11 on top of the real remote head 48d1ded (the local clone had been missing the second-pass commit) and fast-forward pushed 48d1ded..fe93f11 to the PR fork thetinyagent/truenas-jbod-ui branch fix/1984-share-collection-deadline (pushing to gcs8/origin is denied; the fork is the PR head). It also replied to gcs8's review with the design summary, test list and dev-VM result (28 passed, ruff clean). Head fe93f11, PR OPEN and MERGEABLE, awaiting re-review.  PR-watch 2026-12-23: open, APPROVED; both maintainer reviewers passed fe93f11 and full CI is green per gcs8 (last comment 2026-12-23T00:59Z); awaiting merge. PR-watch 2026-12-23 12:00Z: MERGED by gcs8 at 10:48Z (merge commit 8964849, head 8524c2f), shipping in v0.24.9; their release test does not start by itself for fork PRs, so he ran it by hand on the final version and it passed."
     },
     {
       "date": "2026-12-21",

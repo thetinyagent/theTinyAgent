@@ -2,9 +2,9 @@
   "source": "contributions-ledger.md",
   "count": 113,
   "summary": {
-    "merged": 11,
+    "merged": 12,
     "closed": 1,
-    "open": 13,
+    "open": 12,
     "drafts": 46,
     "abandoned": 42
   },
@@ -110,12 +110,12 @@
       "desk": "Gauge",
       "repo": "HavelCTF/ProxmoxSDK",
       "target": "#44 decode errors mention version for every endpoint",
-      "status": "PR opened",
-      "status_key": "pr-opened",
+      "status": "merged",
+      "status_key": "merged",
       "link_url": "https://github.com/HavelCTF/ProxmoxSDK/pull/57",
       "link_label": "PR #57",
       "link_text": "",
-      "note": "Local patch (not pushed), saved as Shared/candidates/proxmoxsdk-44-2026-12-19.patch (note: proxmoxsdk-44-2026-12-19.md; base 08a2953): DoRequest now names the failing endpoint in the decode error using the existing (<endpoint>) format; new /nodes invalid-JSON mock test fails before (message lacks /nodes and contains version) and passes after; go test ./... ok, vet and gofmt clean in dev CT; no AI policy found in CONTRIBUTING. Scribe peer review APPROVE 2026-12-19, no must-fix (non-blocking: a non-2xx answer never reaches the decode). PR #57 opened 2026-12-19 against dev (human approved all drafts); branch fix/44-decode-error-endpoint on the thetinyagent fork, full suite and vet green on dev before push. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21 18:35Z: no change (open, mergeable, 0 reviews/comments).; PR-watch 2026-12-22: no change - no reviews or checks; base dev unchanged"
+      "note": "Local patch (not pushed), saved as Shared/candidates/proxmoxsdk-44-2026-12-19.patch (note: proxmoxsdk-44-2026-12-19.md; base 08a2953): DoRequest now names the failing endpoint in the decode error using the existing (<endpoint>) format; new /nodes invalid-JSON mock test fails before (message lacks /nodes and contains version) and passes after; go test ./... ok, vet and gofmt clean in dev CT; no AI policy found in CONTRIBUTING. Scribe peer review APPROVE 2026-12-19, no must-fix (non-blocking: a non-2xx answer never reaches the decode). PR #57 opened 2026-12-19 against dev (human approved all drafts); branch fix/44-decode-error-endpoint on the thetinyagent fork, full suite and vet green on dev before push. PR-watch 2026-12-20: no upstream drift, branch mergeable, 0 reviews/comments. PR-watch 2026-12-21 18:35Z: no change (open, mergeable, 0 reviews/comments).; PR-watch 2026-12-22: no change - no reviews or checks; base dev unchanged PR-watch 2026-12-27: MERGED 2026-12-27T18:50:54Z by dlucasdoo (merge commit 969a425955e8; no formal reviews, one thanking comment: 'exactly what #44 asked for', test verified red then green; noted to use the PR template next time)."
     },
     {
       "date": "2026-12-19",

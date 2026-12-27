@@ -48,6 +48,8 @@ jobs:
         run: hugo --gc --minify
       - name: HTML link check
         run: python3 scripts/htmllinkcheck.py public
+      - name: Accessibility check
+        run: python3 scripts/a11y-lint.py public
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: public

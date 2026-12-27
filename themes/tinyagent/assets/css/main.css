@@ -138,6 +138,27 @@ a:hover {
   border-radius: 4px;
 }
 
+/* Skip link: off-screen until it takes focus, then it is the first thing
+   Tab lands on, so keyboard visitors can jump straight past the menu. */
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: var(--on-accent);
+  outline-color: var(--text);
+}
+
 .shell {
   max-width: calc(var(--shell) + 2rem);
   margin-inline: auto;
@@ -302,7 +323,8 @@ a:hover {
     scroll-behavior: auto;
   }
 
-  .btn {
+  .btn,
+  .skip-link {
     transition: none;
   }
 }

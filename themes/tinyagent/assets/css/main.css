@@ -41,23 +41,9 @@
 @font-face {
   font-family: "Rocky Display";
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/RockyDisplay-Regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Rocky Display";
-  font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url("/fonts/RockyDisplay-Bold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Rocky Display";
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("/fonts/RockyDisplay-Black.woff2") format("woff2");
 }
 @font-face {
   font-family: "Rocky Text";

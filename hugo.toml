@@ -8,9 +8,9 @@ theme = 'tinyagent'
 enableRobotsTXT = true
 timeZone = 'UTC'
 
-# Serve correctly from any host/path (GitHub Pages project URL until the
-# custom domain attaches): rewrite all asset/link URLs document-relative.
-relativeURLs = true
+# The custom domain is attached and serves from the root, so root-relative
+# asset/link URLs are safe and shorter than ../ chains on nested pages.
+relativeURLs = false
 canonifyURLs = false
 
 # Minify by default so a plain `hugo` matches CI's `hugo --minify`.

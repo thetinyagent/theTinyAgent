@@ -24,7 +24,7 @@ canonifyURLs = false
 # embedded in index.xml on every page build (the feed was the 2nd heaviest
 # output after the old favicon).
 [services.rss]
-  limit = 20
+  limit = 19
 
 [taxonomies]
   tag = 'tags'

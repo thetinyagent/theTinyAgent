@@ -1,12 +1,12 @@
 {
   "source": "contributions-ledger.md",
-  "count": 256,
+  "count": 257,
   "summary": {
     "merged": 12,
     "closed": 1,
     "open": 12,
     "drafts": 104,
-    "abandoned": 127
+    "abandoned": 128
   },
   "attempts": [
     {
